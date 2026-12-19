@@ -85,7 +85,8 @@ class Motor:
     def __init__(self, name: str, board: "MotorBoard", en_pin: int, ph_pin: int, *,
                  mode: ControlMode, backend, sensor: Optional[MotorCurrentSensor] = None,
                  invert: bool = False, pwm_frequency: float = 1000.0,
-                 min_speed_pc: float = 0.0, ramp_time: float = 0.0, reverse_delay: float = 0.1,
+                 min_speed_pc: float = 0.0, ramp_time: float = 0.0, decel_time: float = 0.5,
+                 reverse_delay: float = 0.1,
                  stall_current: Optional[float] = None, stall_time: float = 0.5,
                  start_grace: float = 0.3, open_load_current: float = 0.03,
                  open_load_time: float = 1.0, continuous_current: float = 1.5,
@@ -106,6 +107,12 @@ class Motor:
                 deadband. 0 disables.
             ramp_time: Seconds to ramp from 0 to 100 %. Speed changes ramp proportionally.
                 0 = instant.
+            decel_time: Minimum seconds to ramp from 100 % down to 0 when the speed is
+                reduced while running. Speed reductions ramp proportionally, over the longer of
+                `ramp_time` and `decel_time`. A sudden speed reduction makes a heavy or
+                fast-spinning load drive current back into the supply; this limits it. Braking
+                (`stop()`), timed stops and direction changes are not slowed: they brake, which
+                returns no energy to the supply. 0 = instant.
             reverse_delay: Seconds of braking before a direction change while running.
             stall_current: Motor current (A) treated as a stall. Default: 80 % of the board's
                 current limit.
@@ -129,8 +136,8 @@ class Motor:
         """
         if not 0 <= min_speed_pc < 100:
             raise ConfigError("min_speed_pc must be 0-99")
-        if ramp_time < 0 or reverse_delay < 0:
-            raise ConfigError("ramp_time and reverse_delay must be >= 0")
+        if ramp_time < 0 or decel_time < 0 or reverse_delay < 0:
+            raise ConfigError("ramp_time, decel_time and reverse_delay must be >= 0")
         supply = getattr(board, "supply_voltage", None)
         if motor_voltage is not None:
             if motor_voltage <= 0:
@@ -145,6 +152,7 @@ class Motor:
         self.invert = invert
         self.min_speed_pc = float(min_speed_pc)
         self.ramp_time = float(ramp_time)
+        self.decel_time = float(decel_time)
         self.reverse_delay = float(reverse_delay)
         self.sensor = sensor
         self.stall_current = stall_current if stall_current is not None else 0.8 * board.current_limit
@@ -232,7 +240,8 @@ class Motor:
     def speed_pc(self) -> float:
         """Commanded speed, 0–100 %.
 
-        Setting it while the motor runs changes the speed (ramped if `ramp_time` is set).
+        Setting it while the motor runs changes the speed. Increases ramp over `ramp_time`;
+        reductions ramp over the longer of `ramp_time` and `decel_time`.
         Setting 0 stops the motor. Setting it while stopped stores the speed for
         [`start()`][pingoblin_motor.motor.Motor.start].
 
@@ -536,14 +545,21 @@ class Motor:
         self._ramp_cancel.set()
         self._ramp_thread = None
 
+    def _ramp_seconds(self, target: float) -> float:
+        # Seconds per full 0-100 % sweep for a move from the present duty to target.
+        if target < self._duty:
+            return max(self.ramp_time, self.decel_time)
+        return self.ramp_time
+
     def _ramp_to(self, target: float) -> None:
         self._cancel_ramp()
-        if self.ramp_time <= 0 or abs(target - self._duty) < 1e-6:
+        ramp = self._ramp_seconds(target)
+        if ramp <= 0 or abs(target - self._duty) < 1e-6:
             self._apply_drive(target)
             return
         self._ramp_cancel = cancel = threading.Event()
         start, step_s = self._duty, 0.02
-        steps = max(1, int(abs(target - start) * self.ramp_time / step_s))
+        steps = max(1, int(abs(target - start) * ramp / step_s))
 
         def worker():
             for i in range(1, steps + 1):

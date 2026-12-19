@@ -110,6 +110,30 @@ def test_ramp():
     board.close()
 
 
+def test_decel_ramps_speed_reductions_only():
+    board, be, *_ = make_board(a_options=dict(decel_time=0.4))
+    a = board.motor_a
+    a.forward(100)                          # increase: instant (ramp_time 0)
+    assert pins(be)[12].duty == pytest.approx(1.0)
+    a.speed_pc = 20                         # reduction: ramps over 0.8 x 0.4 s
+    time.sleep(0.1)
+    assert 0.2 < pins(be)[12].duty < 1.0
+    time.sleep(0.4)
+    assert pins(be)[12].duty == pytest.approx(0.2)
+    a.forward(100)
+    a.stop()                                # brake is never slowed
+    assert pins(be)[12].duty == 0
+    board.close()
+
+
+def test_decel_default_and_validation():
+    board, be, *_ = make_board()
+    assert board.motor_a.decel_time == 0.5
+    board.close()
+    with pytest.raises(ConfigError):
+        make_board(a_options=dict(decel_time=-1))
+
+
 def test_pwm_mode_slow_decay():
     board, be, *_ = make_board(mode="pwm")
     a = board.motor_a
@@ -500,7 +524,7 @@ def test_fault_pin_must_be_separate_per_board():
 
 def test_motor_voltage_caps_duty():
     b, be, *_ = make_board(supply_voltage=12.0,
-                           a_options=dict(motor_voltage=6.0, reverse_delay=0),
+                           a_options=dict(motor_voltage=6.0, reverse_delay=0, decel_time=0),
                            b_options=dict(motor_voltage=24.0, reverse_delay=0))
     assert b.motor_a.max_duty == pytest.approx(0.5)
     assert b.motor_b.max_duty == 1.0

@@ -21,3 +21,4 @@
 | Host resets when motors start | Supply sag or ground bounce through shared wiring | Power the host separately, run separate GND wires from the supply to the board and to the host, and add bulk capacitance at the supply |
 | Library raises `MotorFaultError` | A fault stopped the motor. The message says what to check | Fix the cause and run the motor again. See [Faults](../api/guide/faults.md) |
 | Library reports `STALL` on every start | Start-up surge longer than `start_grace` | Raise `start_grace` or `stall_time`, or add `ramp_time` for a soft start |
+| Bench supply output rises, or a plug-pack shuts down, when a motor slows | A heavy load is returning energy to a supply that cannot absorb it | Stop with `stop()`, raise `decel_time`, or use a battery below full charge. See [Heavy loads](power.md#heavy-loads-energy-returned-to-the-supply) |

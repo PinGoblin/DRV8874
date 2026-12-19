@@ -48,5 +48,6 @@ asyncio.run(main())
 | Current sensing | ADS1115 board (`pingoblin_ads1115` library) | ADS1115 board (`ads1115` module) or the chip's own ADC (`ADCChannel`) |
 | Pin access | `backend=` (gpiozero or mock) | `pins=` (`MachinePins` or `MockPins`) |
 | Fault history | Last 1000 | Last 50 (`monitor.max_history`) |
+| `decel_time` | Always applied | Applied while `update()` runs (called within the last 200 ms). Otherwise speed reductions are instant |
 
 The full API is in the [MicroPython reference](../reference/micropython.md).

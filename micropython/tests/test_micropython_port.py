@@ -147,6 +147,35 @@ def test_ramp_progresses_in_update():
     b.close()
 
 
+def test_decel_ramps_reductions_while_update_runs():
+    b, pins, *_ = make_board(a_options=dict(decel_time=1.0, reverse_delay=0))
+    a = b.motor_a
+    a.forward(100)
+    assert P(pins)[12].duty == 1.0          # increase: instant
+    b.update()                              # update() is running
+    a.speed_pc = 20                         # reduction ramps over 0.8 x 1.0 s
+    assert P(pins)[12].duty == 1.0 and a.busy
+    adv(400); b.update()
+    assert 0.5 < P(pins)[12].duty < 0.7
+    adv(500); b.update()
+    assert P(pins)[12].duty == pytest.approx(0.2) and not a.busy
+    b.close()
+
+
+def test_decel_instant_without_update():
+    b, pins, *_ = make_board(a_options=dict(decel_time=1.0, reverse_delay=0))
+    a = b.motor_a
+    a.forward(100)                          # update() never called
+    a.speed_pc = 20
+    assert P(pins)[12].duty == pytest.approx(0.2) and not a.busy
+    b.update(); adv(1000)                   # update() stopped long ago
+    a.speed_pc = 10
+    assert P(pins)[12].duty == pytest.approx(0.1)
+    a.stop()
+    assert P(pins)[12].duty == 0
+    b.close()
+
+
 def test_pwm_mode_slow_decay_and_coast():
     b, pins, *_ = make_board(mode="pwm")
     a = b.motor_a

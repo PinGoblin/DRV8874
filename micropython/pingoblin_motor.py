@@ -676,7 +676,7 @@ class Motor:
     """
 
     def __init__(self, name, board, en_pin, ph_pin, mode, pins, sensor=None, invert=False,
-                 pwm_freq=20000, min_speed_pc=0, ramp_time=0.0, reverse_delay=0.1,
+                 pwm_freq=20000, min_speed_pc=0, ramp_time=0.0, decel_time=0.5, reverse_delay=0.1,
                  stall_current=None, stall_time=0.5, start_grace=0.3, open_load_current=0.03,
                  open_load_time=1.0, continuous_current=1.5, overload_time=5.0, policy=None,
                  motor_voltage=None, fault_retry_time=2.0):
@@ -693,6 +693,12 @@ class Motor:
             pwm_freq: PWM frequency (Hz).
             min_speed_pc: Non-zero speeds below this are raised to it. 0 disables.
             ramp_time: Seconds to ramp from 0 to 100 %. 0 = instant. Ramps advance in `update()`.
+            decel_time: Minimum seconds to ramp from 100 % down to 0 when the speed is reduced
+                while running. Reductions ramp over the longer of `ramp_time` and `decel_time`.
+                A sudden speed reduction makes a heavy or fast-spinning load drive current back
+                into the supply; this limits it. Braking (`stop()`), timed stops and direction
+                changes are not slowed. Applied only while `update()` is running (called within
+                the last 200 ms); otherwise reductions are instant. 0 = instant.
             reverse_delay: Seconds of braking before a direction change while running.
             stall_current: Motor current (A) treated as a stall. Default: 80 % of the board limit.
             stall_time: Seconds the stall condition must last.
@@ -715,8 +721,8 @@ class Motor:
         """
         if min_speed_pc < 0 or min_speed_pc >= 100:
             raise ConfigError("min_speed_pc must be 0-99")
-        if ramp_time < 0 or reverse_delay < 0:
-            raise ConfigError("ramp_time and reverse_delay must be >= 0")
+        if ramp_time < 0 or decel_time < 0 or reverse_delay < 0:
+            raise ConfigError("ramp_time, decel_time and reverse_delay must be >= 0")
         supply = getattr(board, "supply_voltage", None)
         if motor_voltage is not None:
             if motor_voltage <= 0:
@@ -732,6 +738,8 @@ class Motor:
         self.invert = invert
         self.min_speed_pc = float(min_speed_pc)
         self.ramp_time = float(ramp_time)
+        self.decel_time = float(decel_time)
+        self._last_tick = None            # ticks_ms() of the last update(), or None
         self.reverse_delay = float(reverse_delay)
         self.stall_current = stall_current if stall_current is not None else 0.8 * board.current_limit
         self.stall_time = stall_time
@@ -812,7 +820,8 @@ class Motor:
     def speed_pc(self):
         """Commanded speed, 0–100 %.
 
-        Setting it while running changes the speed (ramped if `ramp_time` is set); 0 stops.
+        Setting it while running changes the speed; 0 stops. Increases ramp over `ramp_time`;
+        reductions ramp over the longer of `ramp_time` and `decel_time`.
         While stopped it stores the speed for `start()`.
 
         Raises:
@@ -1069,16 +1078,27 @@ class Motor:
             if wait:
                 self.wait()
 
+    def _ramp_seconds(self, target):
+        # Seconds per full 0-100 % sweep for a move from the present duty to target.
+        if target < self._duty:
+            ticking = (self._last_tick is not None
+                       and ticks_diff(ticks_ms(), self._last_tick) <= 200)
+            if ticking:                         # without update() a ramp would never finish
+                return max(self.ramp_time, self.decel_time)
+        return self.ramp_time
+
     def _ramp_to(self, target):
-        if self.ramp_time <= 0 or abs(target - self._duty) < 1e-6:
+        ramp = self._ramp_seconds(target)
+        if ramp <= 0 or abs(target - self._duty) < 1e-6:
             self._ramp = None
             self._apply_drive(target)
             return
-        ms = int(abs(target - self._duty) * self.ramp_time * 1000)
+        ms = int(abs(target - self._duty) * ramp * 1000)
         self._ramp = (self._duty, target, ticks_ms(), ms if ms > 0 else 1)
         self._apply_drive(self._duty)          # set direction pins now
 
     def _tick(self, now):
+        self._last_tick = now
         if self._ramp is not None:
             a, b, t0, ms = self._ramp
             f = ticks_diff(now, t0) / ms

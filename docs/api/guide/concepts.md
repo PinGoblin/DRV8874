@@ -57,6 +57,7 @@ Motor options (pass in `motor_options=`, `a_options=` or `b_options=`):
 | `invert` | `False` | Swap forward and reverse (instead of swapping wires) |
 | `min_speed_pc` | `0` | Raise any non-zero speed to at least this (motor deadband) |
 | `ramp_time` | `0` | Seconds to ramp 0→100 %. Soft start and soft speed changes |
+| `decel_time` | `0.5` | Minimum seconds to ramp 100→0 % when the speed is reduced. Limits the energy a heavy load pushes back into the supply. `stop()` is not slowed. See [Heavy loads](../../guide/power.md#heavy-loads-energy-returned-to-the-supply) |
 | `reverse_delay` | `0.1` | Brake time before reversing a running motor |
 | `motor_voltage` | `None` | The motor's rated voltage. Limits PWM duty to `motor_voltage / supply_voltage`, so 100 % speed never over-volts the motor. Needs `supply_voltage=` on the board |
 

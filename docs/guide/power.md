@@ -29,8 +29,8 @@ steppers. Join them with an XT30 series lead:
 
 | Lead connector | Type | Connects to |
 | --- | --- | --- |
-| Input A | XT30 male (cable) | Pack A |
-| Input B | XT30 male (cable) | Pack B |
+| Input A | XT30 female (cable) | Pack A |
+| Input B | XT30 female (cable) | Pack B |
 | Output | XT30 female (cable) | J1 on the board |
 
 Inside the lead, using 18 AWG wire:
@@ -91,3 +91,33 @@ Connect plug-packs and bench supplies to J2: Positive to pin 1 (VIN+), negative 
 (GND). Keep the supply at or below 30 V, including its tolerance: A supply labelled 30 V can
 measure higher. A 12 V supply suits most hobby motors, and a 24 V supply suits industrial
 pumps, valves and actuators.
+
+## Heavy loads: energy returned to the supply
+
+A motor that slows down suddenly, or is driven by its load, works as a generator and pushes
+current back into the supply. Examples: A heavy robot or vehicle slowing from speed, a
+flywheel, a weight being lowered, or a vehicle rolling downhill.
+
+| Supply | Absorbs returned current |
+| --- | --- |
+| Battery below full charge | ✓ |
+| Fully charged battery, or a battery whose protection has stopped charging | ✗ |
+| Bench supply or plug-pack | ✗ |
+
+When the supply cannot absorb it, the board's capacitors take the energy and the supply
+voltage rises. A bench supply's output rises above its setting, and some plug-packs shut
+down. Small gearmotors return too little energy to matter. With heavy loads on a supply
+above 24 V, the voltage can exceed the drivers' 40 V limit and damage them.
+
+The library limits this by default:
+
+- Speed reductions ramp down over 0.5 s per 100 % (`decel_time`).
+- `stop()` brakes. Braking returns no energy to the supply.
+
+Rules for heavy loads:
+
+- Stop with `stop()`, not by setting a low speed.
+- Keep `decel_time` at 0.5 s or more. Raise it for very heavy loads.
+- On a bench supply or plug-pack, use 24 V or less.
+- A load that drives the motor for more than a moment (lowering a weight, driving
+  downhill) needs a battery below full charge.
