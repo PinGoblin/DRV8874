@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -732,6 +732,17 @@
     <span class="md-ellipsis">
       
         Wired supplies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heavy-loads-energy-returned-to-the-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heavy loads: energy returned to the supply
       
     </span>
   </a>
@@ -1784,6 +1795,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#heavy-loads-energy-returned-to-the-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heavy loads: energy returned to the supply
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1853,12 +1875,12 @@ steppers. Join them with an XT30 series lead:</p>
 <tbody>
 <tr>
 <td>Input A</td>
-<td>XT30 male (cable)</td>
+<td>XT30 female (cable)</td>
 <td>Pack A</td>
 </tr>
 <tr>
 <td>Input B</td>
-<td>XT30 male (cable)</td>
+<td>XT30 female (cable)</td>
 <td>Pack B</td>
 </tr>
 <tr>
@@ -1992,6 +2014,49 @@ of 30 V or less:</p>
 (GND). Keep the supply at or below 30 V, including its tolerance: A supply labelled 30 V can
 measure higher. A 12 V supply suits most hobby motors, and a 24 V supply suits industrial
 pumps, valves and actuators.</p>
+<h2 id="heavy-loads-energy-returned-to-the-supply">Heavy loads: energy returned to the supply<a class="headerlink" href="#heavy-loads-energy-returned-to-the-supply" title="Permanent link">&para;</a></h2>
+<p>A motor that slows down suddenly, or is driven by its load, works as a generator and pushes
+current back into the supply. Examples: A heavy robot or vehicle slowing from speed, a
+flywheel, a weight being lowered, or a vehicle rolling downhill.</p>
+<table>
+<thead>
+<tr>
+<th>Supply</th>
+<th>Absorbs returned current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery below full charge</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Fully charged battery, or a battery whose protection has stopped charging</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Bench supply or plug-pack</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<p>When the supply cannot absorb it, the board's capacitors take the energy and the supply
+voltage rises. A bench supply's output rises above its setting, and some plug-packs shut
+down. Small gearmotors return too little energy to matter. With heavy loads on a supply
+above 24 V, the voltage can exceed the drivers' 40 V limit and damage them.</p>
+<p>The library limits this by default:</p>
+<ul>
+<li>Speed reductions ramp down over 0.5 s per 100 % (<code>decel_time</code>).</li>
+<li><code>stop()</code> brakes. Braking returns no energy to the supply.</li>
+</ul>
+<p>Rules for heavy loads:</p>
+<ul>
+<li>Stop with <code>stop()</code>, not by setting a low speed.</li>
+<li>Keep <code>decel_time</code> at 0.5 s or more. Raise it for very heavy loads.</li>
+<li>On a bench supply or plug-pack, use 24 V or less.</li>
+<li>A load that drives the motor for more than a moment (lowering a weight, driving
+  downhill) needs a battery below full charge.</li>
+</ul>
 
 
 

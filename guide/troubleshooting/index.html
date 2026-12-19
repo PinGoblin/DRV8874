@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1719,6 +1719,11 @@
 <td>Library reports <code>STALL</code> on every start</td>
 <td>Start-up surge longer than <code>start_grace</code></td>
 <td>Raise <code>start_grace</code> or <code>stall_time</code>, or add <code>ramp_time</code> for a soft start</td>
+</tr>
+<tr>
+<td>Bench supply output rises, or a plug-pack shuts down, when a motor slows</td>
+<td>A heavy load is returning energy to a supply that cannot absorb it</td>
+<td>Stop with <code>stop()</code>, raise <code>decel_time</code>, or use a battery below full charge. See <a href="../power/#heavy-loads-energy-returned-to-the-supply">Heavy loads</a></td>
 </tr>
 </tbody>
 </table>
