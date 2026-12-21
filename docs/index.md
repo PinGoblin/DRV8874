@@ -5,6 +5,8 @@ hide:
 
 # PinGoblin DRV8874 Dual DC Motor Driver
 
+![PinGoblin DRV8874, angled view of the top side](images/pingoblin-drv8874-3d.png)
+
 The PinGoblin DRV8874 drives two brushed DC motors in both directions from a Raspberry Pi,
 ESP32, Raspberry Pi Pico or any other 3.3 V or 5 V microcontroller. It runs from a 6–30 V
 motor supply and has current sensing, protection and test buttons.
