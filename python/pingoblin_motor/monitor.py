@@ -4,9 +4,7 @@ The [`FaultMonitor`][pingoblin_motor.monitor.FaultMonitor] polls each board's nF
 line and, where fitted, each motor's current sensor. It detects every
 [`FaultType`][pingoblin_motor.faults.FaultType].
 
-Without a current sensor, a stall is inferred from nFAULT staying low (the driver
-current-limiting) for `stall_time`. If both motors on a board are running, the board
-can't tell which one stalled, so both are stopped.
+Stall, open-load and overload detection require a current sensor.
 """
 from __future__ import annotations
 

@@ -1,31 +1,28 @@
 # Choosing a motor
 
-The board suits brushed DC motors that draw no more than about 2.5 A continuously in
-normal use. Each motor is limited to 4.6 A (peak), and the board is rated for 5 A continuous,
-both motors combined. A motor that needs more current than this
-still runs, but only with reduced torque.
+The board suits brushed DC motors that draw up to 2.5 A continuously. Each motor is limited
+to 4.6 A (peak), and the board to 5 A continuous. A motor that needs more current runs with
+reduced torque.
 
-Check two figures on the motor's datasheet before buying: Its **stall current** and its
-**rated voltage**.
+Check two figures on the motor's datasheet: **Stall current** and **rated voltage**.
 
 ## Current
 
 | Stall current at the voltage used | Result on this board |
 | --- | --- |
-| Up to 4.2 A | Full performance. The current limit never acts, even at stall |
-| 4.2–9 A | Good. The current limit acts only near stall, and the motor's efficient operating range is fully available |
-| 9–35 A | Light loads only. The motor reaches its no-load speed, but torque is limited to roughly 13–50 % of its stall torque under load |
-| Above 35 A, or no-load current above 2.5 A | Not suitable. The motor spends most of its time at the current limit, the driver runs hot, and start-up may be reported as a stall |
+| Up to 4.2 A | Full performance |
+| 4.2–9 A | Good. Torque is limited only near stall |
+| 9–35 A | Light loads only. Torque is limited to about 13–50 % of stall torque |
+| Above 35 A, or no-load current above 2.5 A | Not suitable |
 
-Where only the no-load current and the stall current are given, estimate the share of
-stall torque available at the board's limit as:
+Share of stall torque available at the current limit:
 
 \[
 \frac{4.6\,\text{A} - I_{no\text{-}load}}{I_{stall} - I_{no\text{-}load}}
 \]
 
-Motor manufacturers recommend running continuously at no more than 20–30 % of stall
-torque, so a motor whose stall current is 6–18 A uses the board well.
+For continuous running, manufacturers recommend no more than 20–30 % of stall torque. Motors
+with a stall current of 6–18 A suit the board well.
 
 ### Typical motors
 
@@ -43,18 +40,13 @@ torque, so a motor whose stall current is 6–18 A uses the board well.
 
 !!! tip "Choose the higher-voltage version of a motor"
     Many motors are sold in 12 V and 24 V versions with the same speed and torque. The 24 V
-    version draws half the current, so on this board it delivers twice the torque before the
-    current limit acts. The board accepts supplies up to 30 V for this reason.
+    version draws half the current and delivers twice the torque at the current limit.
 
 ## Voltage
 
-A motor can run from a supply above its rated voltage only if the PWM duty is limited, so
-that the average voltage across it does not exceed its rating. For example, a 6 V motor on
-a 12 V supply must never run above 50 % duty. At higher duty it overheats and its brushes
-wear quickly.
-
-The library does this for you. Give the board its supply voltage and each motor its rated
-voltage, and 100 % speed is scaled to the safe duty:
+A motor rated below the supply voltage needs its PWM duty limited. For example, a 6 V motor
+on a 12 V supply must not exceed 50 % duty. Set the supply voltage and each motor's rated
+voltage, and the library scales 100 % speed to the correct duty:
 
 ```python
 board = MotorBoard(a_en=12, a_ph=5, b_en=13, b_ph=6,
@@ -63,20 +55,15 @@ board = MotorBoard(a_en=12, a_ph=5, b_en=13, b_ph=6,
                    b_options=dict(motor_voltage=12.0))  # 100 % speed = 100 % duty
 ```
 
-The test buttons always drive the motor at 100 % duty. Do not use them with a motor rated
-below the supply voltage.
+Do not use the test buttons with a motor rated below the supply voltage.
 
 ## Stall detection
 
-Stall detection needs a current sensor. Without one, a stalled motor carries its stall
-current, up to the 4.6 A limit, until it is stopped. Small gearmotors can overheat within
-seconds in this condition. To protect them, fit a current sensor and set `stall_current`
-(see [Current sensing and current limit](current-sensing.md)), or stop the motor in your
-own code with a time-out or an end-stop switch.
+Stall detection needs a current sensor. Without one, a stalled motor draws up to 4.6 A until
+it is stopped, and small gearmotors can overheat within seconds. Fit a current sensor and
+set `stall_current` (see [Current sensing and current limit](current-sensing.md)), or stop
+the motor with a time-out or an end-stop switch.
 
 ## Large motors and start-up
 
-A motor with a high no-load current, or a heavy load on its shaft, can take longer than
-the library's default stall time (0.8 s in total) to reach speed at the current limit.
-If the library reports `STALL` at every start, set `ramp_time` for a soft start, or raise
-`start_grace`.
+If the library reports `STALL` at every start, set `ramp_time` or raise `start_grace`.

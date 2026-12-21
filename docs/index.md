@@ -5,12 +5,9 @@ hide:
 
 # PinGoblin DRV8874 Dual DC Motor Driver
 
-The PinGoblin DRV8874 drives two brushed DC motors in both directions from a Raspberry Pi, ESP32,
-Raspberry Pi Pico or any other 3.3 V or 5 V microcontroller. It uses two TI DRV8874
-H-bridges, runs from a 6–30 V motor supply, and adds current sensing, protection and
-test buttons.
-
-This site is the reference for the board and its software. It has two parts:
+The PinGoblin DRV8874 drives two brushed DC motors in both directions from a Raspberry Pi,
+ESP32, Raspberry Pi Pico or any other 3.3 V or 5 V microcontroller. It runs from a 6–30 V
+motor supply and has current sensing, protection and test buttons.
 
 <div class="grid cards" markdown>
 
@@ -18,20 +15,18 @@ This site is the reference for the board and its software. It has two parts:
 
     ---
 
-    Setting up and using the board: Specifications, safety, wiring, the J3 pinout,
-    current sensing, the PMODE jumper and troubleshooting.
+    Specifications, safety, wiring, the J3 pinout, current sensing, the PMODE jumper and
+    troubleshooting.
 
 -   **[API](api/index.md)**
 
     ---
 
-    The `pingoblin_motor` library for the Raspberry Pi, and the single-file version for
-    MicroPython (ESP32 and Pico): Stall and fault detection, current sensing and
-    daisy-chained boards.
+    The `pingoblin_motor` library for the Raspberry Pi and for MicroPython (ESP32 and Pico).
 
 </div>
 
-## Ten-second example
+## Example
 
 === "Raspberry Pi"
 
@@ -54,5 +49,5 @@ This site is the reference for the board and its software. It has two parts:
     board.motor_a.forward(60, duration=2, wait=True)
     ```
 
-The source, hardware notes and issue tracker are on
-[GitHub](https://github.com/PinGoblin/DRV8874). Everything is released under the MIT licence.
+Source code and issue tracker: [GitHub](https://github.com/PinGoblin/DRV8874). Released under
+the MIT licence.

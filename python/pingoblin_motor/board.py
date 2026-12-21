@@ -200,8 +200,8 @@ class MotorBoard:
 
     @property
     def fault_active(self) -> Optional[bool]:
-        """`True` while nFAULT is low (a fault, or a driver current-limiting).
-        `None` if `fault_pin` isn't wired.
+        """`True` while nFAULT is low (a driver fault).
+        `None` if `fault_pin` is not connected.
         """
         if self._fault is None:
             return None

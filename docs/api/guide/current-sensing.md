@@ -1,23 +1,19 @@
 # Current sensing
 
-The PinGoblin DRV8874's ISENSE outputs give 0.45 V per amp (see the
-[User Guide](../../guide/current-sensing.md)). The library turns that into amps on
-`motor.current`, and uses it for stall, overload and open-load detection.
+The library reports motor current in amps on `motor.current`, and uses it for stall,
+overload and open-load detection. See also the [User Guide](../../guide/current-sensing.md).
 
 ## PinGoblin ADS1115 board
 
-The Raspberry Pi has no ADC, so use a PinGoblin ADS1115 board. Wire A_ISENSE and B_ISENSE
-(J3 pins 7, 8) to the ADS1115 inputs. One ADS1115 reads two boards, and up to four
-ADS1115 boards share the I2C bus (addresses 0x48–0x4B).
+On a Raspberry Pi, connect A_ISENSE and B_ISENSE (J3 pins 7 and 8) to a PinGoblin ADS1115
+board. One ADS1115 reads two boards. Up to four ADS1115 boards share one I2C bus (addresses
+0x48–0x4B).
 
-The ADS1115 board has its own library, which this library uses to read it. Install it
-alongside this one (see [Installation](install.md)): `pingoblin_ads1115` on the Raspberry
-Pi, or `ads1115.py` on a MicroPython board. Its documentation is at
+Install the ADS1115 library (see [Installation](install.md)): `pingoblin_ads1115` on the
+Raspberry Pi, or `ads1115.py` on MicroPython. Documentation:
 [pingoblin.github.io/ADS1115](https://pingoblin.github.io/ADS1115/).
 
-Create the ADS1115 with `rate=860` (860 samples per second). Slower rates make each reading
-take longer, so stall and overload detection respond more slowly; the library warns if the
-rate is below 475.
+Set `rate=860`. The library warns if the rate is below 475 samples per second.
 
 === "Raspberry Pi"
 
@@ -45,9 +41,8 @@ rate is below 475.
                        adc=adc, a_sense_channel=0, b_sense_channel=1)
     ```
 
-ISENSE is zero during the PWM off-time. The ADS1115 averages each reading over about
-1.2 ms, so the library divides by the PWM duty to estimate the motor current. Below 10 %
-duty the estimate is unreliable, so the raw reading is returned.
+The library corrects each reading for the PWM duty. Below 10 % duty, it returns the
+uncorrected reading.
 
 ## The microcontroller's own ADC (MicroPython)
 
@@ -58,16 +53,10 @@ board = MotorBoard(a_en=25, a_ph=26, b_en=27, b_ph=33, sleep_pin=32, fault_pin=3
                    a_sensor=ADCChannel(34), b_sensor=ADCChannel(35))
 ```
 
-The built-in ADC takes instant samples, so with PWM each one is either the full motor
-current or zero. The library averages 16 samples per reading, which gives a usable mean
-but is noisier than the ADS1115. On the Pico, ISENSE is read against the 3.3 V supply
-(`ADCChannel(26, vref=3.3)`).
+The library averages 16 samples per reading. Readings are noisier than with the ADS1115.
+On the Pico, use `ADCChannel(26, vref=3.3)`.
 
 ## Board and chain totals
 
-`board.total_current` and `chain.total_current` add up the motor currents. They drive the
-`BOARD_OVERLOAD` (5 A board rating) and `CHAIN_OVERLOAD` (6 A terminals) checks.
-
-!!! note
-    ISENSE measures load, not speed. A free-running motor draws about the same current at
-    any speed.
+`board.total_current` and `chain.total_current` are the sums of the motor currents. They
+are used for the `BOARD_OVERLOAD` (5 A) and `CHAIN_OVERLOAD` (6 A) checks.

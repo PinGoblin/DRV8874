@@ -10,7 +10,7 @@ must be called in one of three ways:
 
 - as an asyncio task: `asyncio.create_task(board.run_monitor())`;
 - through the blocking helpers: `board.pause(2)` or `motor.forward(50, 2, wait=True)`;
-- from your own main loop, every 10–50 ms.
+- from an application loop, every 10–50 ms.
 
 The source is about 63 KB, much of it docstrings. Precompile it with `mpy-cross` and
 copy the `.mpy` to the board: `.mpy` files leave the docstrings out and skip on-board
@@ -562,7 +562,7 @@ class ADCChannel:
         """
         Args:
             pin: ADC-capable GPIO.
-            vref: ADC reference (V), used only where `read_uv()` isn't available (Pico).
+            vref: ADC reference (V), used only where `read_uv()` is not available (Pico).
         """
         import machine
         self._adc = machine.ADC(machine.Pin(pin))
@@ -1308,7 +1308,7 @@ class MotorBoard:
 
     @property
     def fault_active(self):
-        """`True` while nFAULT is low; `None` if `fault_pin` isn't wired."""
+        """`True` while nFAULT is low; `None` if `fault_pin` is not connected."""
         return None if self._fault is None else (not self._fault.read())
 
     @property
@@ -1397,7 +1397,7 @@ class MotorBoard:
     async def run_monitor(self, interval=0.02):
         """Coroutine that calls `update()` forever. Run it as an asyncio task.
 
-        Enables the fault monitor if it isn't already.
+        Enables the fault monitor if it is not already enabled.
 
         Args:
             interval: Seconds between updates.

@@ -1,11 +1,10 @@
 # Daisy-chained boards
 
-Each board has its own EN/PH pins and its **own nFAULT pin**. nSLEEP can be shared: Wire
-it to every board and pass the same GPIO, which gives one e-stop line.
-[`MotorBoard`][pingoblin_motor.board.MotorBoard] raises
+Each board has its own EN/PH pins and its **own nFAULT pin**. Boards can share one nSLEEP
+GPIO as a common emergency stop. [`MotorBoard`][pingoblin_motor.board.MotorBoard] raises
 [`ConfigError`][pingoblin_motor.faults.ConfigError] if a `fault_pin` is already used by
-another open board.
-See [Daisy-chaining boards](../../guide/daisy-chain.md) for the wiring and current limits.
+another open board. Wiring and current limits: See
+[Daisy-chaining boards](../../guide/daisy-chain.md).
 
 ```python
 from pingoblin_ads1115 import ADS1115

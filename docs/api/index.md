@@ -1,15 +1,12 @@
 # API
 
-`pingoblin_motor` controls the PinGoblin DRV8874 from Python. There are two versions with
-the same classes and method names, so code moves between them with little change:
+`pingoblin_motor` controls the PinGoblin DRV8874 from Python. Both versions have the same
+classes and methods:
 
 | Version | Runs on | Install |
 | --- | --- | --- |
 | Raspberry Pi package (`python/`) | Raspberry Pi with Python 3.8+ and gpiozero (Pi 5 supported) | `pip install ".[pi]"` |
 | MicroPython module (`micropython/`) | ESP32, Raspberry Pi Pico / Pico 2, MicroPython 1.20+ | `mpremote mip install github:PinGoblin/DRV8874/micropython` |
-
-Both handle one board or many daisy-chained boards, optional current sensing, and fault
-detection that includes stalled motors.
 
 ```python
 from pingoblin_motor import MotorBoard
@@ -31,13 +28,12 @@ board.close()
 - [Faults and stall detection](guide/faults.md)
 - [Current sensing](guide/current-sensing.md)
 - [Daisy-chained boards](guide/daisy-chain.md)
-- [MicroPython notes](guide/micropython.md): Timing without threads and the differences from the Pi package
+- [MicroPython notes](guide/micropython.md)
 - [Testing without hardware](guide/testing.md)
 
 ## Reference
 
-The Raspberry Pi reference documents each module of the package. The main classes are
-[`MotorBoard`][pingoblin_motor.board.MotorBoard], [`Motor`][pingoblin_motor.motor.Motor] and
-[`MotorChain`][pingoblin_motor.chain.MotorChain]; all are importable from
-`pingoblin_motor`. The [MicroPython reference](reference/micropython.md) documents the
-single-file module.
+The main classes are [`MotorBoard`][pingoblin_motor.board.MotorBoard],
+[`Motor`][pingoblin_motor.motor.Motor] and [`MotorChain`][pingoblin_motor.chain.MotorChain],
+all importable from `pingoblin_motor`. See also the
+[MicroPython reference](reference/micropython.md).

@@ -27,13 +27,13 @@ from pingoblin_motor import MotorBoard
 board = MotorBoard(a_en=25, a_ph=26, b_en=27, b_ph=33, sleep_pin=32, fault_pin=39)
 board.enable_monitor(on_fault=print)
 
-board.motor_a.forward(60, duration=2, wait=True)   # blocks, still checks faults
+board.motor_a.forward(60, duration=2, wait=True)   # blocks and checks faults
 board.motor_b.reverse(40)
-board.pause(1.5)                                   # sleep that keeps checking faults
+board.pause(1.5)                                   # waits and checks faults
 board.coast_all()
 ```
 
-Timed runs, ramps and fault checks happen in `board.update()`, which the blocking helpers, `board.run_monitor()` (asyncio) or your own loop must call. More examples are in [`examples/`](examples/).
+Timed runs, ramps and fault checks happen in `board.update()`, which the blocking helpers, `board.run_monitor()` (asyncio) or an application loop must call. More examples are in [`examples/`](examples/).
 
 ## Tests
 

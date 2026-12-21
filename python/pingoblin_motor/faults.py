@@ -108,7 +108,7 @@ class FaultPolicy:
         ```python
         from pingoblin_motor import FaultAction, FaultPolicy, FaultType
 
-        # Coast on a stall, and don't latch (e.g. homing against an end stop)
+        # Coast on a stall, do not latch (for example, homing against an end stop)
         policy = FaultPolicy({FaultType.STALL: FaultAction.COAST}, latch=False)
         board = MotorBoard(a_en=12, a_ph=5, a_options=dict(policy=policy))
         ```

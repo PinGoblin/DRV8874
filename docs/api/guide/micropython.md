@@ -1,22 +1,21 @@
 # MicroPython notes
 
 The MicroPython version is one file, `micropython/pingoblin_motor.py`, for ESP32 and
-Raspberry Pi Pico / Pico 2. It has the same classes and method names as the Raspberry Pi
-package.
+Raspberry Pi Pico / Pico 2. It has the same classes and methods as the Raspberry Pi package.
 
-## How timing works (no threads)
+## Timing
 
-MicroPython has no `threading.Timer`, so timed runs (`duration=`), ramps (`ramp_time`) and
-fault checks all happen inside `update()`. Run it in one of three ways:
+Timed runs (`duration=`), ramps and fault checks run inside `update()`. Call it in one of
+three ways:
 
 | Style | How |
 | --- | --- |
 | asyncio (recommended) | `asyncio.create_task(board.run_monitor())`. It calls `update()` every 20 ms |
 | Blocking helpers | `motor.forward(..., duration=2, wait=True)`, `motor.wait()`, `board.pause(seconds)`. These call `update()` while they wait |
-| Your own loop | Call `board.update()` every 10–50 ms |
+| Application loop | Call `board.update()` every 10–50 ms |
 
-If nothing calls `update()`, a `duration=` run will not stop on its own, a ramp will not
-progress, and no faults are detected.
+Without `update()`, a `duration=` run does not stop, a ramp does not progress and faults are
+not detected.
 
 ```python
 import asyncio
@@ -41,13 +40,13 @@ asyncio.run(main())
 
 | Item | Raspberry Pi | MicroPython |
 | --- | --- | --- |
-| Timing | Background threads | `update()`, driven by asyncio, the blocking helpers or your loop |
-| Fault monitor | `board.start_monitor()` | `board.enable_monitor()` plus something calling `update()` |
+| Timing | Background threads | `update()`, from asyncio, the blocking helpers or an application loop |
+| Fault monitor | `board.start_monitor()` | `board.enable_monitor()` and `update()` |
 | PWM | Software 1 kHz by default; hardware 20 kHz optional | Hardware PWM on any pin, 20 kHz by default (`pwm_freq=`) |
 | Enum-like names | `FaultType.STALL` is an `Enum` | `FaultType.STALL` is a string (`"stall"`) |
-| Current sensing | ADS1115 board (`pingoblin_ads1115` library) | ADS1115 board (`ads1115` module) or the chip's own ADC (`ADCChannel`) |
+| Current sensing | ADS1115 board (`pingoblin_ads1115` library) | ADS1115 board (`ads1115` module) or the built-in ADC (`ADCChannel`) |
 | Pin access | `backend=` (gpiozero or mock) | `pins=` (`MachinePins` or `MockPins`) |
 | Fault history | Last 1000 | Last 50 (`monitor.max_history`) |
-| `decel_time` | Always applied | Applied while `update()` runs (called within the last 200 ms). Otherwise speed reductions are instant |
+| `decel_time` | Always applied | Applied only while `update()` runs (called within the last 200 ms) |
 
-The full API is in the [MicroPython reference](../reference/micropython.md).
+Full API: See the [MicroPython reference](../reference/micropython.md).

@@ -12,9 +12,8 @@ pip install ".[ads1115]"         # optional: current sensing through a PinGoblin
 pip install rpi-hardware-pwm     # optional: silent 20 kHz hardware PWM
 ```
 
-The `ads1115` option installs the ADS1115 board's own library,
-[`pingoblin_ads1115`](https://pingoblin.github.io/ADS1115/), from its repository. Enable
-I2C with `sudo raspi-config` (Interface Options → I2C) if you use an ADS1115 board.
+The `ads1115` option installs the [`pingoblin_ads1115`](https://pingoblin.github.io/ADS1115/)
+library. For an ADS1115 board, enable I2C with `sudo raspi-config` (Interface Options → I2C).
 
 Pin numbers are BCM GPIO numbers.
 
@@ -22,7 +21,7 @@ Pin numbers are BCM GPIO numbers.
 
 Needs MicroPython 1.20 or later.
 
-From GitHub with mip (on a Wi-Fi board, or through `mpremote`):
+Install with mip:
 
 ```bash
 mpremote mip install github:PinGoblin/DRV8874/micropython
@@ -41,9 +40,8 @@ mpremote mip install github:PinGoblin/ADS1115/micropython
 ```
 
 !!! tip "Precompile on ESP32"
-    The source is about 63 KB, much of it docstrings, and compiling it on the board can
-    run out of RAM on an ESP32 without PSRAM. Precompile it and copy the `.mpy` instead.
-    `.mpy` files leave the docstrings out.
+    An ESP32 without PSRAM can run out of memory compiling the module. Copy a precompiled
+    `.mpy` file instead:
 
     ```bash
     pip install mpy-cross
