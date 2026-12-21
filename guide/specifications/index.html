@@ -532,6 +532,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -548,6 +566,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#logic-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1597,6 +1645,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#logic-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1626,7 +1693,7 @@
 <tbody>
 <tr>
 <td>Motor supply (VIN)</td>
-<td>6–30 V DC (30 V maximum, including supply tolerance), suits 12 V and 24 V systems</td>
+<td>6–30 V DC (30 V maximum, including supply tolerance)</td>
 </tr>
 <tr>
 <td>Logic supply (VLOGIC)</td>
@@ -1634,11 +1701,11 @@
 </tr>
 <tr>
 <td>Logic input high</td>
-<td>1.5 V min (3.3 V and 5 V logic both work)</td>
+<td>1.5 V min</td>
 </tr>
 <tr>
 <td>Default state</td>
-<td>Drivers awake (nSLEEP pulled high); EN and PH pulled low, so motors are braked</td>
+<td>Drivers awake, motors braked</td>
 </tr>
 <tr>
 <td>Motor channels</td>
@@ -1646,11 +1713,11 @@
 </tr>
 <tr>
 <td>Continuous current per motor</td>
-<td>2.1 A at 25 °C (final figure after prototype testing)</td>
+<td>2.1 A at 25 °C, still air</td>
 </tr>
 <tr>
 <td>Total board current</td>
-<td>5 A continuous, both motors combined (12 A fuse, not resettable)</td>
+<td>5 A continuous, both motors combined</td>
 </tr>
 <tr>
 <td>Current limit per motor</td>
@@ -1662,7 +1729,7 @@
 </tr>
 <tr>
 <td>PWM frequency</td>
-<td>Up to 100 kHz (20 kHz recommended, which is above human hearing)</td>
+<td>Up to 100 kHz (20 kHz recommended)</td>
 </tr>
 <tr>
 <td>Driver IC</td>
@@ -1682,11 +1749,45 @@
 </tr>
 </tbody>
 </table>
+<h2 id="logic-interface">Logic interface<a class="headerlink" href="#logic-interface" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VLOGIC current</td>
+<td>12 mA max</td>
+</tr>
+<tr>
+<td>GPIO current</td>
+<td>0.5 mA max per pin; 4.7 mA while a test button drives a pin the host holds low</td>
+</tr>
+<tr>
+<td>EN and PH inputs</td>
+<td>1 kΩ series, 10 kΩ pull-down</td>
+</tr>
+<tr>
+<td>nSLEEP input</td>
+<td>330 Ω series, 10 kΩ pull-up to VLOGIC</td>
+</tr>
+<tr>
+<td>nFAULT output</td>
+<td>Open-drain, 10 kΩ pull-up to VLOGIC</td>
+</tr>
+<tr>
+<td>ISENSE outputs</td>
+<td>0.45 V/A, 1 kΩ series; 2.1 V max at the current limit</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition note">
-<p class="admonition-title">20 kHz and pets</p>
-<p>20 kHz is above human hearing, but dogs, cats and some other animals can hear it.
-The motor windings make only a faint sound at this frequency; if an animal seems
-bothered, raise the PWM frequency (the DRV8874 accepts up to 100 kHz).</p>
+<p class="admonition-title">20 kHz and animals</p>
+<p>20 kHz is above human hearing but within the hearing range of dogs, cats and some other
+animals. Where this matters, use a higher PWM frequency (up to 100 kHz).</p>
 </div>
 
 

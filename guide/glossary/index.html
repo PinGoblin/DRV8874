@@ -1639,7 +1639,7 @@
 <tr>
 <td>ADS1115</td>
 <td>—</td>
-<td>A common 16-bit, 4-channel I2C ADC module. Adds analog inputs to a Raspberry Pi, which has none</td>
+<td>A 16-bit, 4-channel I2C ADC. Adds analog inputs to a Raspberry Pi</td>
 </tr>
 <tr>
 <td>AGM</td>
@@ -1659,7 +1659,7 @@
 <tr>
 <td>Back-EMF</td>
 <td>Back electromotive force</td>
-<td>The voltage a spinning motor generates, which opposes the supply. It rises with speed</td>
+<td>The voltage a spinning motor generates. It rises with speed</td>
 </tr>
 <tr>
 <td>BCM</td>
@@ -1669,7 +1669,7 @@
 <tr>
 <td>BMS</td>
 <td>Battery management system</td>
-<td>Protection circuit inside a battery pack that guards against over-charge, over-discharge and short circuits</td>
+<td>The protection circuit inside a battery pack</td>
 </tr>
 <tr>
 <td>Brake</td>
@@ -1684,7 +1684,7 @@
 <tr>
 <td>DC</td>
 <td>Direct current</td>
-<td>Current that flows in one direction. The board drives brushed DC motors from a DC supply</td>
+<td>Current that flows in one direction</td>
 </tr>
 <tr>
 <td>Duty cycle</td>
@@ -1699,7 +1699,7 @@
 <tr>
 <td>ESP32</td>
 <td>—</td>
-<td>A family of Wi-Fi microcontrollers made by Espressif, often programmed in MicroPython</td>
+<td>A family of Wi-Fi microcontrollers made by Espressif</td>
 </tr>
 <tr>
 <td>FWD / REV</td>
@@ -1717,24 +1717,14 @@
 <td>A microcontroller pin that software can set high or low, or read. On the Pico these are named GP0, GP1 and so on</td>
 </tr>
 <tr>
-<td>Half-bridge</td>
-<td>—</td>
-<td>One pair of switches on one output: One to the supply (high side) and one to ground (low side). An H-bridge is two half-bridges</td>
-</tr>
-<tr>
 <td>H-bridge</td>
 <td>—</td>
-<td>Four switches around the motor that can connect each terminal to the supply or to ground, so the motor can run in both directions. Each DRV8874 is one H-bridge</td>
+<td>A motor driver circuit that runs a motor in both directions. Each DRV8874 is one H-bridge</td>
 </tr>
 <tr>
 <td>HAT</td>
 <td>Hardware attached on top</td>
 <td>A Raspberry Pi add-on board that plugs onto the Pi's 40-pin header</td>
-</tr>
-<tr>
-<td>High side / low side</td>
-<td>—</td>
-<td>The switch from an output to the supply (high side), or to ground (low side)</td>
 </tr>
 <tr>
 <td>I2C</td>
@@ -1774,7 +1764,7 @@
 <tr>
 <td>MOSFET</td>
 <td>Metal-oxide-semiconductor field-effect transistor</td>
-<td>An electronic switch. Q1 is a MOSFET that blocks a reversed supply</td>
+<td>A type of transistor. Q1 is a MOSFET</td>
 </tr>
 <tr>
 <td>n (prefix)</td>
@@ -1827,14 +1817,9 @@
 <td>Part labels printed on the board: C = capacitor, D = diode or LED, F = fuse, H = mounting hole, J = connector, JP = jumper, Q = transistor, R = resistor, SW = switch, U = IC</td>
 </tr>
 <tr>
-<td>RPM</td>
-<td>Revolutions per minute</td>
-<td>Motor speed</td>
-</tr>
-<tr>
 <td>Slow decay / fast decay</td>
 <td>—</td>
-<td>What the motor does in the PWM off-time: Slow decay brakes it (firm, linear speed control), fast decay lets it coast</td>
+<td>Motor action during the PWM off-time: Slow decay brakes, fast decay coasts</td>
 </tr>
 <tr>
 <td>TI</td>
@@ -1852,11 +1837,6 @@
 <td>As in the PinGoblin UPS HAT+. Its QUAD and DUAL battery packs can also power this board</td>
 </tr>
 <tr>
-<td>USB</td>
-<td>Universal serial bus</td>
-<td>The connector on most microcontroller boards. A USB lead can supply the 5 V for VLOGIC when testing</td>
-</tr>
-<tr>
 <td>VIN</td>
 <td>Voltage in</td>
 <td>The motor supply input at J1 and J2, 6–30 V</td>
@@ -1864,7 +1844,7 @@
 <tr>
 <td>VLOGIC</td>
 <td>Logic voltage</td>
-<td>The host's supply at its GPIO voltage (3.3 V on a Raspberry Pi, ESP32 or Pico), fed in on J3 pin 2. Sets the logic level</td>
+<td>The logic supply on J3 pin 2. Equal to the host's GPIO voltage (3.3 V on a Raspberry Pi, ESP32 or Pico)</td>
 </tr>
 <tr>
 <td>VM</td>
@@ -1874,7 +1854,7 @@
 <tr>
 <td>XT30</td>
 <td>—</td>
-<td>A small, keyed, two-pin power connector made by AMASS, common on battery packs. J1 is an XT30</td>
+<td>A keyed two-pin power connector made by AMASS. J1 is an XT30</td>
 </tr>
 </tbody>
 </table>

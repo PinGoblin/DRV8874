@@ -1827,7 +1827,7 @@
 
 
 <h1 id="powering-the-board">Powering the board<a class="headerlink" href="#powering-the-board" title="Permanent link">&para;</a></h1>
-<p>The board runs from <strong>6–30 V DC</strong>, which covers 12 V and 24 V systems. It has two power connectors, wired in parallel:</p>
+<p>The board runs from <strong>6–30 V DC</strong>. It has two power connectors, connected in parallel:</p>
 <table>
 <thead>
 <tr>
@@ -1849,21 +1849,19 @@
 </tr>
 </tbody>
 </table>
-<p>The board draws up to 5 A continuously in total (both motors), and briefly up to 9.2 A when both motors are at the current limit. The supply or battery must be able to deliver that, plus the motors' start-up surge.</p>
+<p>The supply must deliver 5 A continuously and 9.2 A peak (both motors at the current limit).</p>
 <div class="admonition danger">
 <p class="admonition-title">Only connect one power source at a time to J1 and J2</p>
-<p>J1 and J2 are connected together, and so is every board in a daisy chain. For example,
-never connect a battery to J1 and a separate power supply to J2 at the same time, on
-this board or on any other board in the chain: The supply would push current into the
-battery with no charge control.</p>
+<p>J1 and J2 are connected together, and so is every board in a daisy chain. Never connect
+a battery to J1 and a power supply to J2 at the same time, on this board or on any
+board in the chain.</p>
 </div>
 <h2 id="pingoblin-battery-packs">PinGoblin battery packs<a class="headerlink" href="#pingoblin-battery-packs" title="Permanent link">&para;</a></h2>
 <h3 id="one-pack-6084-v">One pack (6.0–8.4 V)<a class="headerlink" href="#one-pack-6084-v" title="Permanent link">&para;</a></h3>
-<p>Plug a PinGoblin QUAD or DUAL pack (from the <a href="https://github.com/PinGoblin/UPS_HAT">UPS HAT+</a>) straight into J1. The board runs
-normally, but motors rated for 12 V run at roughly two-thirds of their 12 V speed.</p>
+<p>Plug a PinGoblin QUAD or DUAL pack (from the <a href="https://github.com/PinGoblin/UPS_HAT">UPS HAT+</a>)
+into J1. Motors rated for 12 V run at about two-thirds of their rated speed.</p>
 <h3 id="two-packs-in-series-120168-v">Two packs in series (12.0–16.8 V)<a class="headerlink" href="#two-packs-in-series-120168-v" title="Permanent link">&para;</a></h3>
-<p>Two packs in series give 14.4 V nominal: The right supply for 12 V motors, solenoids and
-steppers. Join them with an XT30 series lead:</p>
+<p>Two packs in series give 14.4 V nominal, for 12 V motors. Join them with an XT30 series lead:</p>
 <table>
 <thead>
 <tr>
@@ -1898,22 +1896,18 @@ steppers. Join them with an XT30 series lead:</p>
 </ul>
 <p>Rules for two packs:</p>
 <ul>
-<li>Use two packs of the same type (both QUAD or both DUAL), fully charged on the UPS HAT+
-  before use, and switch both on.</li>
-<li>Charge each pack on its own on the UPS HAT+. Never charge through the series lead.</li>
-<li>If either pack's protection switches off, the whole string stops. This is safe: Recharge
-  both packs.</li>
+<li>Use two packs of the same type (both QUAD or both DUAL), fully charged, and switch both on.</li>
+<li>Charge each pack separately on the UPS HAT+. Never charge through the series lead.</li>
+<li>If either pack switches off, the board stops: Recharge both packs.</li>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">Never plug the series lead into a UPS HAT+</p>
-<p>The lead outputs up to 16.8 V. The UPS HAT+ battery input is for one 2S pack (8.4 V
-maximum) and will be destroyed. Label the lead "MOTOR BOARDS ONLY – 16.8 V".</p>
+<p>The lead outputs up to 16.8 V, which destroys the UPS HAT+ (8.4 V maximum). Label the
+lead "MOTOR BOARDS ONLY – 16.8 V".</p>
 </div>
 <h3 id="low-battery">Low battery<a class="headerlink" href="#low-battery" title="Permanent link">&para;</a></h3>
-<p>The board has no low-voltage cut-off: It keeps running until the packs' own protection
-switches off at 2.8 V per cell (5.6 V for one pack, 11.2 V for two). This is safe, but
-regularly discharging that far shortens cell life. For the longest life, stop at 3.1 V per
-cell, where the UPS HAT+ software stops:</p>
+<p>The board has no low-voltage cut-off. The packs switch off at 2.8 V per cell. For the
+longest battery life, stop at 3.1 V per cell:</p>
 <table>
 <thead>
 <tr>
@@ -1938,11 +1932,11 @@ cell, where the UPS HAT+ software stops:</p>
 </tr>
 </tbody>
 </table>
-<p>To measure the supply from your host, use a resistor divider into an ADC input (for
-example 100 kΩ over 22 kΩ, which gives 3.0 V at 16.8 V).</p>
+<p>To measure the supply voltage, connect a resistor divider to a host ADC input (for example
+100 kΩ over 22 kΩ: 3.0 V at 16.8 V).</p>
 <h2 id="other-batteries">Other batteries<a class="headerlink" href="#other-batteries" title="Permanent link">&para;</a></h2>
-<p>Any battery with its own protection circuit (BMS), an XT30 plug and a full-charge voltage
-of 30 V or less:</p>
+<p>Use a battery with a protection circuit (BMS), an XT30 plug and a full-charge voltage of 30 V
+or less:</p>
 <table>
 <thead>
 <tr>
@@ -2011,13 +2005,10 @@ of 30 V or less:</p>
 </table>
 <h2 id="wired-supplies">Wired supplies<a class="headerlink" href="#wired-supplies" title="Permanent link">&para;</a></h2>
 <p>Connect plug-packs and bench supplies to J2: Positive to pin 1 (VIN+), negative to pin 2
-(GND). Keep the supply at or below 30 V, including its tolerance: A supply labelled 30 V can
-measure higher. A 12 V supply suits most hobby motors, and a 24 V supply suits industrial
-pumps, valves and actuators.</p>
+(GND). The supply must not exceed 30 V, including its tolerance.</p>
 <h2 id="heavy-loads-energy-returned-to-the-supply">Heavy loads: energy returned to the supply<a class="headerlink" href="#heavy-loads-energy-returned-to-the-supply" title="Permanent link">&para;</a></h2>
-<p>A motor that slows down suddenly, or is driven by its load, works as a generator and pushes
-current back into the supply. Examples: A heavy robot or vehicle slowing from speed, a
-flywheel, a weight being lowered, or a vehicle rolling downhill.</p>
+<p>A motor that slows suddenly, or is driven by its load, returns current to the supply.
+Examples: A heavy vehicle slowing down, a flywheel, a weight being lowered.</p>
 <table>
 <thead>
 <tr>
@@ -2040,19 +2031,13 @@ flywheel, a weight being lowered, or a vehicle rolling downhill.</p>
 </tr>
 </tbody>
 </table>
-<p>When the supply cannot absorb it, the board's capacitors take the energy and the supply
-voltage rises. A bench supply's output rises above its setting, and some plug-packs shut
-down. Small gearmotors return too little energy to matter. With heavy loads on a supply
-above 24 V, the voltage can exceed the drivers' 40 V limit and damage them.</p>
-<p>The library limits this by default:</p>
-<ul>
-<li>Speed reductions ramp down over 0.5 s per 100 % (<code>decel_time</code>).</li>
-<li><code>stop()</code> brakes. Braking returns no energy to the supply.</li>
-</ul>
+<p>If the supply cannot absorb it, the supply voltage rises. Above a 24 V supply this can damage
+the drivers. Small gearmotors are not affected. By default the library ramps speed
+reductions down over 0.5 s (<code>decel_time</code>).</p>
 <p>Rules for heavy loads:</p>
 <ul>
 <li>Stop with <code>stop()</code>, not by setting a low speed.</li>
-<li>Keep <code>decel_time</code> at 0.5 s or more. Raise it for very heavy loads.</li>
+<li>Keep <code>decel_time</code> at 0.5 s or more.</li>
 <li>On a bench supply or plug-pack, use 24 V or less.</li>
 <li>A load that drives the motor for more than a moment (lowering a weight, driving
   downhill) needs a battery below full charge.</li>

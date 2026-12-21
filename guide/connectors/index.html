@@ -1666,18 +1666,13 @@ motors and one logic header (J3, see <a href="../j3-pinout/">J3 pinout</a>).</p>
 </tr>
 </tbody>
 </table>
-<p>Motor polarity does not matter: If a motor turns the wrong way, swap its two wires or
-invert the direction in code (the library's <code>invert</code> option). Screw terminals take wire up
-to about 18 AWG. You can also solder wires straight into the pads.</p>
-<p>The connectors are supplied loose, so you can fit screw terminals, headers or solder wires
-directly.</p>
+<p>If a motor turns the wrong way, swap its two wires or set the library's <code>invert</code> option.
+The motor terminals take wire up to 18 AWG.</p>
 <div class="admonition tip">
 <p class="admonition-title">Reduce motor noise</p>
-<p>Brushed motors spark at their brushes and are the main source of electrical noise in a
-motor project. Solder a <strong>100 nF ceramic capacitor directly across the motor's own
-terminals</strong> (at the motor, not at the board), and <strong>twist the two motor wires together</strong>
-along their length. This keeps the noise out of your host's ADC readings, wireless
-signals and nearby electronics.</p>
+<p>Solder a <strong>100 nF ceramic capacitor across the motor's terminals</strong> (at the motor, not at
+the board) and <strong>twist the two motor wires together</strong>. This reduces interference with
+ADC readings, wireless signals and nearby electronics.</p>
 </div>
 
 

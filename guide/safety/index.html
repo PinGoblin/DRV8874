@@ -1623,30 +1623,25 @@
 the drivers.</p>
 </div>
 <ul>
-<li><strong>Do not exceed 30 V on the motor supply, including supply tolerance.</strong> A supply labelled 30 V can
-  measure higher: Check it with a meter, or use a lower voltage. The surge suppressor
-  starts conducting at about 33 V and is not meant to carry continuous current. A higher
-  supply, such as a 36 V battery, destroys the surge suppressor (D2) and then blows the
-  fuse (F1).</li>
+<li><strong>Do not exceed 30 V on the motor supply, including supply tolerance.</strong> A supply labelled
+  30 V can measure higher: Check it with a meter. A higher supply, such as a 36 V battery,
+  damages the board and blows the fuse (F1).</li>
 <li><strong>VLOGIC must equal the host's GPIO voltage.</strong> Use the host's 3.3 V pin on a Raspberry Pi,
   ESP32 or Pico, never its 5 V pin: 5 V on VLOGIC damages a 3.3 V host's GPIO pins. See
   <a href="../j3-pinout/#choosing-vlogic">Choosing VLOGIC</a>.</li>
 <li><strong>Connect GND between the board and the host.</strong> J3 pin 1 must go to a host GND pin.</li>
-<li><strong>Wire with the power off.</strong> Connect and disconnect motors only while the supply is off.</li>
-<li><strong>The drivers get hot.</strong> At high currents the chips and the board around them can exceed
-  60 °C. Allow airflow and do not touch them while running.</li>
+<li><strong>Wire with the power off.</strong> Connect and disconnect motors only with the supply off.</li>
+<li><strong>Hot surfaces.</strong> At high currents the drivers and the board around them can exceed 60 °C.
+  Allow airflow. Do not touch them while running.</li>
 <li><strong>Daisy-chaining:</strong> The power through-terminal (J2) shares one supply between boards. Keep
   the total current through a board's terminals at or below 6 A.</li>
 <li><strong>Only connect one power source at a time to J1 and J2.</strong> J1 and J2 are connected
   together. For example, never connect a battery to J1 and a separate power supply to J2
   at the same time. See <a href="../power/">Powering the board</a>.</li>
-<li><strong>Use a fused or current-limited supply.</strong> The on-board fuse protects the board, not your
+<li><strong>Use a fused or current-limited supply.</strong> The on-board fuse does not protect the supply
   wiring or batteries.</li>
-<li><strong>The fuse (F1) is not user-serviceable.</strong> F1 is a surface-mount fuse soldered to the board.
-  It is not resettable, and it opens only after a fault such as an over-voltage supply or
-  a failed component. Replacing it requires surface-mount rework and a check of the parts
-  that caused it to open. A board with an open fuse should be returned for repair or
-  replaced.</li>
+<li><strong>The fuse (F1) is not user-serviceable.</strong> It opens only after a fault, such as an
+  over-voltage supply. Return a board with an open fuse for repair.</li>
 </ul>
 
 

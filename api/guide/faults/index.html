@@ -1799,9 +1799,8 @@
 </tr>
 </tbody>
 </table>
-<p>nFAULT goes low only for real driver faults, not for normal current limiting. Stall,
-open-load and overload detection therefore need a current sensor. Without one, the driver
-still limits each motor to 4.6 A and shuts down if it overheats (<code>DRIVER_FAULT</code>).</p>
+<p>Stall, open-load and overload detection need a current sensor. Without one, each motor is
+still limited to 4.6 A and the driver shuts down if it overheats (<code>DRIVER_FAULT</code>).</p>
 <h2 id="tuning-detection">Tuning detection<a class="headerlink" href="#tuning-detection" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1825,7 +1824,7 @@ still limits each motor to 4.6 A and shuts down if it overheats (<code>DRIVER_FA
 <tr>
 <td><code>start_grace</code></td>
 <td><code>0.3</code></td>
-<td>Ignore stall and open-load for this long after a start (start-up surge)</td>
+<td>Seconds after a start during which stall and open load are ignored</td>
 </tr>
 <tr>
 <td><code>open_load_current</code> / <code>open_load_time</code></td>
@@ -1850,7 +1849,7 @@ still limits each motor to 4.6 A and shuts down if it overheats (<code>DRIVER_FA
 
   
       dataclass
-  " href="../../reference/faults/#pingoblin_motor.faults.FaultPolicy"><code>FaultPolicy</code></a>: What to do on each fault, and whether faults latch</td>
+  " href="../../reference/faults/#pingoblin_motor.faults.FaultPolicy"><code>FaultPolicy</code></a>: The action for each fault, and whether faults latch</td>
 </tr>
 </tbody>
 </table>
@@ -1860,7 +1859,7 @@ still limits each motor to 4.6 A and shuts down if it overheats (<code>DRIVER_FA
 <span class="k">def</span><span class="w"> </span><span class="nf">on_fault</span><span class="p">(</span><span class="n">fault</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">fault</span><span class="p">)</span>   <span class="c1"># [stall] front.a: motor stalled (3.90 A for 0.5 s): check for a jam or too much load</span>
 
-<span class="c1"># Per-motor policy: coast on stall, and don't latch</span>
+<span class="c1"># Per-motor policy: coast on stall, do not latch</span>
 <span class="n">policy</span> <span class="o">=</span> <span class="n">FaultPolicy</span><span class="p">({</span><span class="n">FaultType</span><span class="o">.</span><span class="n">STALL</span><span class="p">:</span> <span class="n">FaultAction</span><span class="o">.</span><span class="n">COAST</span><span class="p">},</span> <span class="n">latch</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">board</span> <span class="o">=</span> <span class="n">MotorBoard</span><span class="p">(</span><span class="n">a_en</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">a_ph</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">sleep_pin</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">fault_pin</span><span class="o">=</span><span class="mi">19</span><span class="p">,</span> <span class="n">a_options</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">))</span>
 <span class="n">board</span><span class="o">.</span><span class="n">start_monitor</span><span class="p">(</span><span class="n">on_fault</span><span class="o">=</span><span class="n">on_fault</span><span class="p">)</span>
@@ -1868,8 +1867,8 @@ still limits each motor to 4.6 A and shuts down if it overheats (<code>DRIVER_FA
 <span class="n">board</span><span class="o">.</span><span class="n">motor_a</span><span class="o">.</span><span class="n">add_fault_handler</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"motor A:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">message</span><span class="p">))</span>
 </code></pre></div>
 <p>A latched fault stops the motor. The next command to that motor raises
-<a class="autorefs autorefs-internal" title="            MotorFaultError" href="../../reference/faults/#pingoblin_motor.faults.MotorFaultError"><code>MotorFaultError</code></a> once, with the cause and what to
-do. Errors are never silent: catch the exception to handle it.</p>
+<a class="autorefs autorefs-internal" title="            MotorFaultError" href="../../reference/faults/#pingoblin_motor.faults.MotorFaultError"><code>MotorFaultError</code></a> once, with the cause and the
+corrective action. Catch the exception to handle it.</p>
 <table>
 <thead>
 <tr>
@@ -1884,7 +1883,7 @@ do. Errors are never silent: catch the exception to handle it.</p>
 </tr>
 <tr>
 <td><code>STALL</code>, <code>OPEN_LOAD</code>, <code>OVERLOAD</code></td>
-<td><code>fault_retry_time</code> (2 s) has passed. If the cause is still there, it is detected again</td>
+<td><code>fault_retry_time</code> (2 s) has passed. A cause that remains is detected again</td>
 </tr>
 </tbody>
 </table>
@@ -1895,10 +1894,10 @@ do. Errors are never silent: catch the exception to handle it.</p>
 <span class="k">except</span> <span class="n">MotorFaultError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Motor stopped:"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>   <span class="c1"># for example: check for a jam or too much load</span>
 </code></pre></div>
-<p><code>motor.clear_fault()</code> clears a latched fault at once, without waiting.</p>
+<p><code>motor.clear_fault()</code> clears a latched fault immediately.</p>
 <h2 id="stall-homing">Stall homing<a class="headerlink" href="#stall-homing" title="Permanent link">&para;</a></h2>
-<p>Driving into an end stop and stopping on the stall is a low-cost way to home an axis without a
-limit switch. It needs current sensing on that motor:</p>
+<p>Stall homing finds the end of an axis without a limit switch. It requires current sensing on
+that motor:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pingoblin_ads1115</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADS1115</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pingoblin_motor</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaultAction</span><span class="p">,</span> <span class="n">FaultPolicy</span><span class="p">,</span> <span class="n">FaultType</span><span class="p">,</span> <span class="n">MotorBoard</span>
 

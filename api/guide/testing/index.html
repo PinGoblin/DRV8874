@@ -1624,8 +1624,7 @@
 
 
 <h1 id="testing-without-hardware">Testing without hardware<a class="headerlink" href="#testing-without-hardware" title="Permanent link">&para;</a></h1>
-<p>Both versions include mock pins and a mock current sensor, so you can develop and test on
-any computer.</p>
+<p>Both versions include mock pins and a mock current sensor for testing on any computer.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Raspberry Pi package</label><label for="__tabbed_1_2">MicroPython module</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1634,7 +1633,7 @@ any computer.</p>
 <span class="n">sensor</span> <span class="o">=</span> <span class="n">MockCurrentSensor</span><span class="p">()</span>
 <span class="n">board</span> <span class="o">=</span> <span class="n">MotorBoard</span><span class="p">(</span><span class="n">a_en</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">a_ph</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">MockBackend</span><span class="p">(),</span> <span class="n">a_sensor</span><span class="o">=</span><span class="n">sensor</span><span class="p">)</span>
 <span class="n">board</span><span class="o">.</span><span class="n">motor_a</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
-<span class="n">sensor</span><span class="o">.</span><span class="n">amps</span> <span class="o">=</span> <span class="mf">1.9</span>          <span class="c1"># simulate a stall</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">amps</span> <span class="o">=</span> <span class="mf">4.0</span>          <span class="c1"># simulates a stall</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1642,8 +1641,7 @@ any computer.</p>
 
 <span class="n">board</span> <span class="o">=</span> <span class="n">MotorBoard</span><span class="p">(</span><span class="n">a_en</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">a_ph</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">pins</span><span class="o">=</span><span class="n">MockPins</span><span class="p">(),</span> <span class="n">a_sensor</span><span class="o">=</span><span class="n">MockSensor</span><span class="p">())</span>
 </code></pre></div>
-<p>The MicroPython file also runs under desktop Python, so the same code can be tested on a
-computer before it is copied to the board.</p>
+<p>The MicroPython file also runs under desktop Python.</p>
 </div>
 </div>
 </div>

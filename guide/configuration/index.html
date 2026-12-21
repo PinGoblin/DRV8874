@@ -1684,13 +1684,7 @@
 
 <h1 id="configuration-pmode-jumper-jp1">Configuration: PMODE jumper (JP1)<a class="headerlink" href="#configuration-pmode-jumper-jp1" title="Permanent link">&para;</a></h1>
 <p>JP1 is a 2-pad solder jumper that sets the control mode for both drivers. It is supplied
-open (PH/EN mode). The drivers read JP1 when they wake, so a change takes effect at the
-next power-up or wake from sleep. Disconnect and reconnect power after changing JP1.</p>
-<p>When a <code>sleep_pin</code> is configured, the library holds nSLEEP low for at least 1.5 ms when the board
-is created, then releases it. This makes the drivers read JP1 again after VLOGIC has
-settled, so a slowly rising logic supply cannot leave them in the wrong mode. If you do
-not connect nSLEEP to the host, disconnect and reconnect power if a motor in PWM mode
-does not stop at the 4.6 A current limit.</p>
+open (PH/EN mode). A change takes effect at the next power-up.</p>
 <table>
 <thead>
 <tr>
@@ -1720,9 +1714,14 @@ does not stop at the 4.6 A current limit.</p>
 <li>Disconnect the motor supply and VLOGIC.</li>
 <li>For PWM mode, bridge the two JP1 pads with solder.</li>
 <li>To return to PH/EN mode, remove the solder with desoldering braid and check with a
-   multimeter that the pads are no longer connected.</li>
-<li>Tell the library which mode is set (<code>mode="pwm"</code> or <code>mode="ph_en"</code>).</li>
+   multimeter that the pads are not connected.</li>
+<li>Set the mode in the library (<code>mode="pwm"</code> or <code>mode="ph_en"</code>).</li>
 </ol>
+<div class="admonition note">
+<p class="admonition-title">PWM mode without nSLEEP</p>
+<p>If nSLEEP is not connected to the host and a motor in PWM mode does not stop at the
+4.6 A current limit, disconnect and reconnect power.</p>
+</div>
 
 
 

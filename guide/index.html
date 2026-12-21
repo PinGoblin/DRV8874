@@ -1627,32 +1627,29 @@
 <h1 id="user-guide">User Guide<a class="headerlink" href="#user-guide" title="Permanent link">&para;</a></h1>
 <p><img alt="PinGoblin DRV8874, angled view of the top side" src="../images/pingoblin-drv8874-3d.png" /></p>
 <p>The PinGoblin DRV8874 drives two brushed DC motors in both directions from any 3.3 V or 5 V
-microcontroller, such as a Raspberry Pi, ESP32, Raspberry Pi Pico or Arduino. Each motor
-has its own TI DRV8874 H-bridge, with speed set by PWM, direction set by one pin, and a
-current-sense output that can be read with an ADC.</p>
+microcontroller, such as a Raspberry Pi, ESP32, Raspberry Pi Pico or Arduino.</p>
 <ul>
-<li>Two independent motor channels, motor supply 6–30 V (12 V and 24 V systems)</li>
-<li>Direction + speed control (PH/EN, phase/enable mode), with a jumper for two-input
-  PWM (pulse-width modulation) mode</li>
-<li>Analog current feedback per motor (0.45 V/A) for stall detection</li>
-<li>4.6 A per motor (peak), 5 A continuous per board, with overcurrent and over-temperature protection</li>
-<li>Reverse-polarity protection, surge suppressor (TVS) and a 12 A fuse on the motor supply</li>
-<li>Push buttons to test each motor without writing code (PH/EN mode, the default)</li>
+<li>Two independent motor channels, 6–30 V motor supply</li>
+<li>Direction and speed control (PH/EN mode), or two-input PWM mode by jumper</li>
+<li>Current-sense output per motor (0.45 V/A)</li>
+<li>4.6 A per motor (peak), 5 A continuous per board</li>
+<li>Overcurrent, over-temperature, reverse-polarity and surge protection, and a 12 A fuse</li>
+<li>Test buttons for each motor (PH/EN mode)</li>
 <li>Direction LEDs per motor, plus power and fault LEDs</li>
-<li>Power through-terminal for daisy-chaining several boards from one supply</li>
-<li>Safe start-up: Motors are held in brake while the host boots</li>
+<li>Power through-terminal for daisy-chaining boards</li>
+<li>Motors stay braked during start-up</li>
 </ul>
 <p>See <a href="features/">Features</a> for the full list.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Find your way around the board: <a href="board-overview/">Board overview</a>.</li>
-<li>Read <a href="safety/">Important safety information</a>.</li>
-<li>Check that your motors suit the board: <a href="choosing-a-motor/">Choosing a motor</a>.</li>
-<li>Wire the board using <a href="quick-start/">Quick start</a>.</li>
-<li>Check each motor with the <a href="buttons-leds/">test buttons</a> (PH/EN mode).</li>
-<li>Install the library from the <a href="../api/">API</a> section and run the first example.</li>
+<li><a href="board-overview/">Board overview</a></li>
+<li><a href="safety/">Important safety information</a></li>
+<li><a href="choosing-a-motor/">Choosing a motor</a></li>
+<li><a href="quick-start/">Quick start</a></li>
+<li><a href="buttons-leds/">Test buttons</a> (PH/EN mode)</li>
+<li><a href="../api/guide/install/">Install the library</a> and run the first example</li>
 </ol>
-<p>If something does not work, see <a href="troubleshooting/">Troubleshooting</a>.</p>
+<p>If the board does not work as expected, see <a href="troubleshooting/">Troubleshooting</a>.</p>
 
 
 

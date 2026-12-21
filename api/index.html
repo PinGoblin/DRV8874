@@ -1642,8 +1642,8 @@
 
 
 <h1 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
-<p><code>pingoblin_motor</code> controls the PinGoblin DRV8874 from Python. There are two versions with
-the same classes and method names, so code moves between them with little change:</p>
+<p><code>pingoblin_motor</code> controls the PinGoblin DRV8874 from Python. Both versions have the same
+classes and methods:</p>
 <table>
 <thead>
 <tr>
@@ -1665,8 +1665,6 @@ the same classes and method names, so code moves between them with little change
 </tr>
 </tbody>
 </table>
-<p>Both handle one board or many daisy-chained boards, optional current sensing, and fault
-detection that includes stalled motors.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pingoblin_motor</span><span class="w"> </span><span class="kn">import</span> <span class="n">MotorBoard</span>
 
 <span class="n">board</span> <span class="o">=</span> <span class="n">MotorBoard</span><span class="p">(</span><span class="n">a_en</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">a_ph</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">b_en</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">b_ph</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">sleep_pin</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">fault_pin</span><span class="o">=</span><span class="mi">19</span><span class="p">)</span>
@@ -1685,15 +1683,14 @@ detection that includes stalled motors.</p>
 <li><a href="guide/faults/">Faults and stall detection</a></li>
 <li><a href="guide/current-sensing/">Current sensing</a></li>
 <li><a href="guide/daisy-chain/">Daisy-chained boards</a></li>
-<li><a href="guide/micropython/">MicroPython notes</a>: Timing without threads and the differences from the Pi package</li>
+<li><a href="guide/micropython/">MicroPython notes</a></li>
 <li><a href="guide/testing/">Testing without hardware</a></li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
-<p>The Raspberry Pi reference documents each module of the package. The main classes are
-<a class="autorefs autorefs-internal" title="            MotorBoard" href="reference/board/#pingoblin_motor.board.MotorBoard"><code>MotorBoard</code></a>, <a class="autorefs autorefs-internal" title="            Motor" href="reference/motor/#pingoblin_motor.motor.Motor"><code>Motor</code></a> and
-<a class="autorefs autorefs-internal" title="            MotorChain" href="reference/chain/#pingoblin_motor.chain.MotorChain"><code>MotorChain</code></a>; all are importable from
-<code>pingoblin_motor</code>. The <a href="reference/micropython/">MicroPython reference</a> documents the
-single-file module.</p>
+<p>The main classes are <a class="autorefs autorefs-internal" title="            MotorBoard" href="reference/board/#pingoblin_motor.board.MotorBoard"><code>MotorBoard</code></a>,
+<a class="autorefs autorefs-internal" title="            Motor" href="reference/motor/#pingoblin_motor.motor.Motor"><code>Motor</code></a> and <a class="autorefs autorefs-internal" title="            MotorChain" href="reference/chain/#pingoblin_motor.chain.MotorChain"><code>MotorChain</code></a>,
+all importable from <code>pingoblin_motor</code>. See also the
+<a href="reference/micropython/">MicroPython reference</a>.</p>
 
 
 

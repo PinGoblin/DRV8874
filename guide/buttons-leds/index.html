@@ -1705,23 +1705,23 @@
 
 
 <h1 id="test-buttons-and-leds">Test buttons and LEDs<a class="headerlink" href="#test-buttons-and-leds" title="Permanent link">&para;</a></h1>
-<p>Each motor has a FWD and a REV button that runs it at full speed while held, in PH/EN mode
-(the default). Use them to check the wiring before writing any code.</p>
+<p>Each motor has a FWD and a REV button. In PH/EN mode (the default), a button runs its motor
+at full speed while held.</p>
 <table>
 <thead>
 <tr>
 <th>Button</th>
-<th>What it does</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>SW1 A FWD</td>
-<td>Motor A forward (EN high, PH high: OUT1 positive)</td>
+<td>Motor A forward (OUT1 positive)</td>
 </tr>
 <tr>
 <td>SW2 A REV</td>
-<td>Motor A reverse (EN high, PH low: OUT2 positive)</td>
+<td>Motor A reverse (OUT2 positive)</td>
 </tr>
 <tr>
 <td>SW3 B FWD</td>
@@ -1734,56 +1734,39 @@
 </tbody>
 </table>
 <ul>
-<li>The buttons need only the motor supply. No host and no VLOGIC are required: The board
-  powers itself from the motor supply while a button is pressed.</li>
-<li>Without a host, the motor coasts to a stop when the button is released. With a host
-  connected, it brakes.</li>
-<li>They do nothing while the host holds nSLEEP (J3 pin 9) low.</li>
-<li>They are safe to press while a host is connected, even if the host is driving the pins
-  low: 1 kΩ resistors protect the host's GPIOs. A pressed button drives its inputs high
-  whatever the host does, but cannot drive them low. For example, if the host holds PH
-  high, REV runs the motor forward.</li>
-<li>They always drive the motor at 100 % duty, that is, at the full supply voltage. Do not
-  use them with a motor rated below the supply voltage.</li>
-<li>The table applies to PH/EN mode (the default jumper setting) only. For PWM mode, see
-  the next section.</li>
+<li>The buttons need only the motor supply. A host is not required.</li>
+<li>On release, the motor coasts to a stop without a host, and brakes with a host connected.</li>
+<li>The buttons have no effect while the host holds nSLEEP (J3 pin 9) low.</li>
+<li>The buttons are safe to press with a host connected. A button cannot override a pin the
+  host holds high: If the host holds PH high, REV runs the motor forward.</li>
+<li>Do not use the buttons with a motor rated below the supply voltage.</li>
 </ul>
 <h2 id="buttons-in-pwm-mode-jp1-bridged">Buttons in PWM mode (JP1 bridged)<a class="headerlink" href="#buttons-in-pwm-mode-jp1-bridged" title="Permanent link">&para;</a></h2>
-<p>In PWM mode the drivers read the EN and PH lines as IN1 and IN2. The buttons still drive
-the same lines, so their labels no longer match what the motor does:</p>
+<p>In PWM mode the button labels do not match the motor action:</p>
 <table>
 <thead>
 <tr>
 <th>Button held</th>
-<th>IN1 (EN line)</th>
-<th>IN2 (PH line)</th>
 <th>Motor</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>None, host absent</td>
-<td>Low</td>
-<td>Low</td>
-<td>Coasts (outputs off)</td>
+<td>None</td>
+<td>Coasts</td>
 </tr>
 <tr>
 <td>FWD (SW1 / SW3)</td>
-<td>High</td>
-<td>High</td>
-<td>Brakes (both outputs low)</td>
+<td>Brakes</td>
 </tr>
 <tr>
 <td>REV (SW2 / SW4)</td>
-<td>High</td>
-<td>Low</td>
-<td>Runs forward (OUT1 positive, green LED)</td>
+<td>Runs forward (OUT1 positive)</td>
 </tr>
 </tbody>
 </table>
-<p>There is no button combination that runs a motor in reverse in PWM mode. To check reverse
-wiring with the buttons, open JP1 (see <a href="../configuration/">Configuration</a>), or run the
-motor in reverse from the host.</p>
+<p>The buttons cannot run a motor in reverse in PWM mode. To test reverse, open JP1 (see
+<a href="../configuration/">Configuration</a>) or run the motor from the host.</p>
 <h2 id="leds">LEDs<a class="headerlink" href="#leds" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1797,27 +1780,26 @@ motor in reverse from the host.</p>
 <tr>
 <td>Power</td>
 <td>Green</td>
-<td>Motor supply present (after the reverse-polarity switch)</td>
+<td>Motor supply present</td>
 </tr>
 <tr>
 <td>Fault</td>
 <td>Red</td>
-<td>A driver has shut down: Output short, overheating, or motor supply below 4.5 V (same signal as nFAULT)</td>
+<td>A driver has shut down: Output short, overheating, or motor supply below 4.5 V</td>
 </tr>
 <tr>
 <td>Motor A / B direction</td>
 <td>Green</td>
-<td>Motor running forward (OUT1 positive). Brightness follows PWM duty</td>
+<td>Forward (OUT1 positive). Brightness follows speed</td>
 </tr>
 <tr>
 <td>Motor A / B direction</td>
 <td>Red</td>
-<td>Motor running reverse (OUT2 positive). Brightness follows PWM duty</td>
+<td>Reverse (OUT2 positive). Brightness follows speed</td>
 </tr>
 </tbody>
 </table>
-<p>A direction LED may glow faintly when an unpowered motor is turned by hand. This is
-normal: The motor is acting as a generator.</p>
+<p>A direction LED glows faintly when an unpowered motor is turned by hand. This is normal.</p>
 
 
 

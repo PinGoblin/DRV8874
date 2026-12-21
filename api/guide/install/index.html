@@ -1721,13 +1721,12 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">".[pi
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">".[ads1115]"</span><span class="w">         </span><span class="c1"># optional: current sensing through a PinGoblin ADS1115 board</span>
 pip<span class="w"> </span>install<span class="w"> </span>rpi-hardware-pwm<span class="w">     </span><span class="c1"># optional: silent 20 kHz hardware PWM</span>
 </code></pre></div>
-<p>The <code>ads1115</code> option installs the ADS1115 board's own library,
-<a href="https://pingoblin.github.io/ADS1115/"><code>pingoblin_ads1115</code></a>, from its repository. Enable
-I2C with <code>sudo raspi-config</code> (Interface Options → I2C) if you use an ADS1115 board.</p>
+<p>The <code>ads1115</code> option installs the <a href="https://pingoblin.github.io/ADS1115/"><code>pingoblin_ads1115</code></a>
+library. For an ADS1115 board, enable I2C with <code>sudo raspi-config</code> (Interface Options → I2C).</p>
 <p>Pin numbers are BCM GPIO numbers.</p>
 <h2 id="micropython-esp32-pico">MicroPython (ESP32, Pico)<a class="headerlink" href="#micropython-esp32-pico" title="Permanent link">&para;</a></h2>
 <p>Needs MicroPython 1.20 or later.</p>
-<p>From GitHub with mip (on a Wi-Fi board, or through <code>mpremote</code>):</p>
+<p>Install with mip:</p>
 <div class="highlight"><pre><span></span><code>mpremote<span class="w"> </span>mip<span class="w"> </span>install<span class="w"> </span>github:PinGoblin/DRV8874/micropython
 </code></pre></div>
 <p>Or copy the file:</p>
@@ -1738,9 +1737,8 @@ I2C with <code>sudo raspi-config</code> (Interface Options → I2C) if you use a
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Precompile on ESP32</p>
-<p>The source is about 63 KB, much of it docstrings, and compiling it on the board can
-run out of RAM on an ESP32 without PSRAM. Precompile it and copy the <code>.mpy</code> instead.
-<code>.mpy</code> files leave the docstrings out.</p>
+<p>An ESP32 without PSRAM can run out of memory compiling the module. Copy a precompiled
+<code>.mpy</code> file instead:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mpy-cross
 mpy-cross<span class="w"> </span>micropython/pingoblin_motor.py<span class="w">      </span><span class="c1"># makes pingoblin_motor.mpy</span>
 mpremote<span class="w"> </span>cp<span class="w"> </span>micropython/pingoblin_motor.mpy<span class="w"> </span>:

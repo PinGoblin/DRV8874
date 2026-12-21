@@ -1705,19 +1705,16 @@
 
 
 <h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
-<p>Wire J3 to the host first, then the motors, then the motor supply last.</p>
+<p>Connect J3 to the host first, then the motors, then the motor supply.</p>
 <ol>
-<li>With everything unpowered, connect J3 to the host using the table below. One motor
-   needs only 4 wires to J3: GND, VLOGIC, A_EN and A_PH. Add B_EN and B_PH for a second
-   motor.</li>
-<li>Connect each motor to J4 (A) or J5 (B). For less electrical noise, solder a 100 nF
-   capacitor across each motor's terminals and twist its leads (see <a href="../connectors/">Connectors</a>).</li>
+<li>With everything unpowered, connect J3 to the host (table below). One motor needs four
+   wires: GND, VLOGIC, A_EN and A_PH. A second motor also needs B_EN and B_PH.</li>
+<li>Connect each motor to J4 (motor A) or J5 (motor B). Fit a 100 nF capacitor across each
+   motor's terminals and twist its leads (see <a href="../connectors/">Connectors</a>).</li>
 <li>Connect power: A battery to J1 (XT30), or a 6–30 V supply to J2 (positive to VIN+,
-   negative to GND). See <a href="../power/">Powering the board</a>. The green power LED
-   lights.</li>
-<li>Power the host. Motors stay stopped (braked) until the host drives an EN pin high.</li>
-<li>Optional: Check each motor turns with the FWD and REV <a href="../buttons-leds/">test buttons</a>
-   before writing any code.</li>
+   negative to GND). The green power LED lights. See <a href="../power/">Powering the board</a>.</li>
+<li>Power the host. The motors stay braked until the host sets an EN pin high.</li>
+<li>Optional: Test each motor with the FWD and REV <a href="../buttons-leds/">test buttons</a>.</li>
 </ol>
 <h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">&para;</a></h2>
 <table>
@@ -1784,17 +1781,17 @@
 <td>7</td>
 <td>A_ISENSE</td>
 <td>(Optional)</td>
-<td>PinGoblin ADS1115 board (the Pi has no ADC)</td>
-<td>GPIO34, ADC1</td>
-<td>GP26, ADC0</td>
+<td>PinGoblin ADS1115 board</td>
+<td>GPIO34 (ADC1)</td>
+<td>GP26 (ADC0)</td>
 </tr>
 <tr>
 <td>8</td>
 <td>B_ISENSE</td>
 <td>(Optional)</td>
 <td>PinGoblin ADS1115 board</td>
-<td>GPIO35, ADC1</td>
-<td>GP27, ADC1</td>
+<td>GPIO35 (ADC1)</td>
+<td>GP27 (ADC1)</td>
 </tr>
 <tr>
 <td>9</td>
@@ -1809,23 +1806,20 @@
 <td>nFAULT</td>
 <td>(Optional)</td>
 <td>GPIO19</td>
-<td>GPIO39 (input only)</td>
+<td>GPIO39</td>
 <td>GP7</td>
 </tr>
 </tbody>
 </table>
-<p>VLOGIC must match the host's GPIO voltage: <strong>3.3 V on a Raspberry Pi, ESP32 or Pico, never
-5 V.</strong> See <a href="../j3-pinout/#choosing-vlogic">Choosing VLOGIC</a>.</p>
-<p>nSLEEP is pulled high on the board, so it can be left unconnected if sleep and coast
-control are not needed. Pins 5 and 6 are needed only for motor B, pins 7 and 8 only for
-current sensing, and pin 10 only for fault detection.</p>
-<p>EN and PH have 10 kΩ pull-downs, so the motors stay braked while the host boots,
-whichever GPIOs you use. On a Raspberry Pi, do not use GPIO2 and GPIO3: They carry I2C for
-the ADS1115 board. On an ESP32, avoid the boot-strapping pins (GPIO0, 2, 12, 15): The
-board's pull-downs can stop the ESP32 booting normally. Also avoid GPIO14, which toggles
-during boot. Use ADC1 pins for current sense, because ADC2 cannot be read while Wi-Fi is
-on. If you use more than one board, give each its own nFAULT GPIO (see
-<a href="../daisy-chain/">Daisy-chaining boards</a>).</p>
+<ul>
+<li><strong>VLOGIC:</strong> 3.3 V on a Raspberry Pi, ESP32 or Pico. Never 5 V. See
+  <a href="../j3-pinout/#choosing-vlogic">Choosing VLOGIC</a>.</li>
+<li><strong>Motors stay braked during start-up</strong>, whichever GPIOs are used.</li>
+<li><strong>Raspberry Pi:</strong> Do not use GPIO2 or GPIO3 (I2C for the ADS1115 board).</li>
+<li><strong>ESP32:</strong> Do not use GPIO0, 2, 12, 14 or 15. Use ADC1 pins for current sensing.</li>
+<li><strong>More than one board:</strong> Give each board its own nFAULT GPIO (see
+  <a href="../daisy-chain/">Daisy-chaining boards</a>).</li>
+</ul>
 <h2 id="first-program">First program<a class="headerlink" href="#first-program" title="Permanent link">&para;</a></h2>
 <p>Install the library (see <a href="../../api/guide/install/">Installation</a>), then:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Raspberry Pi</label><label for="__tabbed_1_2">MicroPython (ESP32)</label><label for="__tabbed_1_3">MicroPython (Pico)</label></div>
@@ -1849,9 +1843,9 @@ on. If you use more than one board, give each its own nFAULT GPIO (see
 <span class="n">board</span> <span class="o">=</span> <span class="n">MotorBoard</span><span class="p">(</span><span class="n">a_en</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">a_ph</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">b_en</span><span class="o">=</span><span class="mi">27</span><span class="p">,</span> <span class="n">b_ph</span><span class="o">=</span><span class="mi">33</span><span class="p">,</span> <span class="n">sleep_pin</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">fault_pin</span><span class="o">=</span><span class="mi">39</span><span class="p">)</span>
 <span class="n">board</span><span class="o">.</span><span class="n">enable_monitor</span><span class="p">(</span><span class="n">on_fault</span><span class="o">=</span><span class="nb">print</span><span class="p">)</span>
 
-<span class="n">board</span><span class="o">.</span><span class="n">motor_a</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># blocks, still checks faults</span>
+<span class="n">board</span><span class="o">.</span><span class="n">motor_a</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># blocks and checks faults</span>
 <span class="n">board</span><span class="o">.</span><span class="n">motor_b</span><span class="o">.</span><span class="n">reverse</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
-<span class="n">board</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>                                   <span class="c1"># sleep that keeps checking faults</span>
+<span class="n">board</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>                                   <span class="c1"># waits and checks faults</span>
 <span class="n">board</span><span class="o">.</span><span class="n">coast_all</span><span class="p">()</span>
 </code></pre></div>
 </div>
@@ -1865,11 +1859,8 @@ on. If you use more than one board, give each its own nFAULT GPIO (see
 </div>
 </div>
 </div>
-<p>The MicroPython library uses 20 kHz hardware PWM by default. On a Raspberry Pi the library
-defaults to 1 kHz, because the Pi's standard GPIO PWM is generated in software and is
-unreliable at higher frequencies; at 1 kHz the motors whine audibly. For silent 20 kHz
-drive on a Pi, enable hardware PWM on GPIO12 and GPIO13: See
-<a href="../../api/guide/concepts/#pwm-frequency">PWM frequency</a>.</p>
+<p>On a Raspberry Pi the motors make an audible whine at the default PWM frequency (1 kHz). For
+silent operation, enable hardware PWM: See <a href="../../api/guide/concepts/#pwm-frequency">PWM frequency</a>.</p>
 
 
 

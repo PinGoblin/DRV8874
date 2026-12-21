@@ -4040,7 +4040,7 @@ must be called in one of three ways:</p>
 <ul>
 <li>as an asyncio task: <code>asyncio.create_task(board.run_monitor())</code>;</li>
 <li>through the blocking helpers: <code>board.pause(2)</code> or <code>motor.forward(50, 2, wait=True)</code>;</li>
-<li>from your own main loop, every 10–50 ms.</li>
+<li>from an application loop, every 10–50 ms.</li>
 </ul>
 <p>The source is about 63 KB, much of it docstrings. Precompile it with <code>mpy-cross</code> and
 copy the <code>.mpy</code> to the board: <code>.mpy</code> files leave the docstrings out and skip on-board
@@ -6154,7 +6154,7 @@ On the ESP32 the input range is set to about 0–3.1 V (11 dB attenuation).</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>ADC reference (V), used only where <code>read_uv()</code> isn't available (Pico).</p>
+                <p>ADC reference (V), used only where <code>read_uv()</code> is not available (Pico).</p>
               </div>
             </td>
             <td>
@@ -8668,7 +8668,7 @@ another open board.</p>
 
     <div class="doc doc-contents ">
 
-        <p><code>True</code> while nFAULT is low; <code>None</code> if <code>fault_pin</code> isn't wired.</p>
+        <p><code>True</code> while nFAULT is low; <code>None</code> if <code>fault_pin</code> is not connected.</p>
 
     </div>
 
@@ -8979,7 +8979,7 @@ another open board.</p>
     <div class="doc doc-contents ">
 
         <p>Coroutine that calls <code>update()</code> forever. Run it as an asyncio task.</p>
-<p>Enables the fault monitor if it isn't already.</p>
+<p>Enables the fault monitor if it is not already enabled.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>

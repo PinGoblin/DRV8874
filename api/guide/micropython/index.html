@@ -1268,10 +1268,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-timing-works-no-threads" class="md-nav__link">
+  <a href="#timing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How timing works (no threads)
+        Timing
       
     </span>
   </a>
@@ -1671,10 +1671,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-timing-works-no-threads" class="md-nav__link">
+  <a href="#timing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How timing works (no threads)
+        Timing
       
     </span>
   </a>
@@ -1714,11 +1714,10 @@
 
 <h1 id="micropython-notes">MicroPython notes<a class="headerlink" href="#micropython-notes" title="Permanent link">&para;</a></h1>
 <p>The MicroPython version is one file, <code>micropython/pingoblin_motor.py</code>, for ESP32 and
-Raspberry Pi Pico / Pico 2. It has the same classes and method names as the Raspberry Pi
-package.</p>
-<h2 id="how-timing-works-no-threads">How timing works (no threads)<a class="headerlink" href="#how-timing-works-no-threads" title="Permanent link">&para;</a></h2>
-<p>MicroPython has no <code>threading.Timer</code>, so timed runs (<code>duration=</code>), ramps (<code>ramp_time</code>) and
-fault checks all happen inside <code>update()</code>. Run it in one of three ways:</p>
+Raspberry Pi Pico / Pico 2. It has the same classes and methods as the Raspberry Pi package.</p>
+<h2 id="timing">Timing<a class="headerlink" href="#timing" title="Permanent link">&para;</a></h2>
+<p>Timed runs (<code>duration=</code>), ramps and fault checks run inside <code>update()</code>. Call it in one of
+three ways:</p>
 <table>
 <thead>
 <tr>
@@ -1736,13 +1735,13 @@ fault checks all happen inside <code>update()</code>. Run it in one of three way
 <td><code>motor.forward(..., duration=2, wait=True)</code>, <code>motor.wait()</code>, <code>board.pause(seconds)</code>. These call <code>update()</code> while they wait</td>
 </tr>
 <tr>
-<td>Your own loop</td>
+<td>Application loop</td>
 <td>Call <code>board.update()</code> every 10–50 ms</td>
 </tr>
 </tbody>
 </table>
-<p>If nothing calls <code>update()</code>, a <code>duration=</code> run will not stop on its own, a ramp will not
-progress, and no faults are detected.</p>
+<p>Without <code>update()</code>, a <code>duration=</code> run does not stop, a ramp does not progress and faults are
+not detected.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pingoblin_motor</span><span class="w"> </span><span class="kn">import</span> <span class="n">MotorBoard</span>
 
@@ -1773,12 +1772,12 @@ progress, and no faults are detected.</p>
 <tr>
 <td>Timing</td>
 <td>Background threads</td>
-<td><code>update()</code>, driven by asyncio, the blocking helpers or your loop</td>
+<td><code>update()</code>, from asyncio, the blocking helpers or an application loop</td>
 </tr>
 <tr>
 <td>Fault monitor</td>
 <td><code>board.start_monitor()</code></td>
-<td><code>board.enable_monitor()</code> plus something calling <code>update()</code></td>
+<td><code>board.enable_monitor()</code> and <code>update()</code></td>
 </tr>
 <tr>
 <td>PWM</td>
@@ -1793,7 +1792,7 @@ progress, and no faults are detected.</p>
 <tr>
 <td>Current sensing</td>
 <td>ADS1115 board (<code>pingoblin_ads1115</code> library)</td>
-<td>ADS1115 board (<code>ads1115</code> module) or the chip's own ADC (<code>ADCChannel</code>)</td>
+<td>ADS1115 board (<code>ads1115</code> module) or the built-in ADC (<code>ADCChannel</code>)</td>
 </tr>
 <tr>
 <td>Pin access</td>
@@ -1808,11 +1807,11 @@ progress, and no faults are detected.</p>
 <tr>
 <td><code>decel_time</code></td>
 <td>Always applied</td>
-<td>Applied while <code>update()</code> runs (called within the last 200 ms). Otherwise speed reductions are instant</td>
+<td>Applied only while <code>update()</code> runs (called within the last 200 ms)</td>
 </tr>
 </tbody>
 </table>
-<p>The full API is in the <a href="../../reference/micropython/">MicroPython reference</a>.</p>
+<p>Full API: See the <a href="../../reference/micropython/">MicroPython reference</a>.</p>
 
 
 

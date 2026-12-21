@@ -1830,29 +1830,21 @@
 <div class="admonition info">
 <p class="admonition-title">Terms used on this page</p>
 <ul>
-<li><strong>PWM (pulse-width modulation):</strong> The host switches a pin on and off rapidly, many
-  thousands of times a second. The <strong>duty cycle</strong> is the percentage of each cycle the pin
-  is on, and it sets the average power, and so the speed, of the motor.</li>
-<li><strong>PH (phase):</strong> The direction input. High runs the motor forward, low runs it in
-  reverse.</li>
-<li><strong>EN (enable):</strong> The drive input. High drives the motor, low brakes it. Feeding it PWM
-  sets the speed.</li>
-<li><strong>IN1 / IN2 (input 1 / input 2):</strong> In PWM mode, the same two pins become two direct
-  inputs, each controlling one side of the motor (OUT1 and OUT2).</li>
-<li><strong>nSLEEP / nFAULT:</strong> The leading <em>n</em> means the signal is active when low: nSLEEP low
-  puts the drivers to sleep, and nFAULT goes low on a driver fault.</li>
+<li><strong>PWM (pulse-width modulation):</strong> The host switches a pin on and off rapidly. The
+  <strong>duty cycle</strong>, the percentage of time the pin is on, sets the motor speed.</li>
+<li><strong>PH (phase):</strong> Direction input. High = forward, low = reverse.</li>
+<li><strong>EN (enable):</strong> Drive input. High = drive, low = brake. PWM on EN sets the speed.</li>
+<li><strong>IN1 / IN2 (input 1 / input 2):</strong> In PWM mode, each input controls one motor output
+  (OUT1 and OUT2).</li>
+<li><strong>nSLEEP / nFAULT:</strong> A leading <em>n</em> means active low.</li>
 </ul>
-<p>The <a href="../glossary/">Glossary</a> lists every abbreviation used in this manual.</p>
+<p>The <a href="../glossary/">Glossary</a> lists every abbreviation in this manual.</p>
 </div>
-<p>The board has two control modes, selected with the <a href="../configuration/">PMODE jumper JP1</a>:
-PH/EN mode (the default) and PWM mode.</p>
-<p>The tables on this page are for motor A. Motor B is identical, using B_EN and B_PH (J3
-pins 5 and 6).</p>
+<p>The board has two control modes, set by the <a href="../configuration/">PMODE jumper JP1</a>: PH/EN
+mode (default) and PWM mode. The tables on this page are for motor A. Motor B uses B_EN and
+B_PH (J3 pins 5 and 6).</p>
 <h2 id="phen-mode-default">PH/EN mode (default)<a class="headerlink" href="#phen-mode-default" title="Permanent link">&para;</a></h2>
-<p>JP1 open (as supplied). Each motor uses two pins: <strong>EN</strong> (enable) turns the
-motor on and sets its speed with PWM, and <strong>PH</strong> (phase) sets the direction. One PWM
-channel per motor is enough. This is the same scheme as gpiozero's <code>PhaseEnableMotor</code>,
-except that gpiozero calls PH low "forward" (see <a href="#direction">Direction</a>).</p>
+<p>JP1 open. <strong>EN</strong> turns the motor on and sets its speed with PWM. <strong>PH</strong> sets the direction.</p>
 <table>
 <thead>
 <tr>
@@ -1872,7 +1864,7 @@ except that gpiozero calls PH low "forward" (see <a href="#direction">Direction<
 <td>Any</td>
 <td>Low</td>
 <td>Low</td>
-<td>Brake (stops quickly)</td>
+<td>Brake</td>
 <td>Off</td>
 </tr>
 <tr>
@@ -1899,23 +1891,22 @@ except that gpiozero calls PH low "forward" (see <a href="#direction">Direction<
 <td>Any</td>
 <td>Open</td>
 <td>Open</td>
-<td>Coast (sleep, near-zero current)</td>
+<td>Coast (sleep)</td>
 <td>Off</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Speed:</strong> Drive EN with PWM. The duty cycle sets the speed. During the PWM off-time the
-motor brakes, which gives a firm, close-to-linear response. The library's <code>speed_pc</code>
-(0–100) is the EN duty cycle.</p>
-<p><strong>Coast:</strong> In PH/EN mode a motor can only coast by putting the drivers to sleep, and
-nSLEEP is shared by both motors. The library's <code>coast()</code> therefore sleeps the board only
-when the other motor is idle, and otherwise brakes.</p>
-<p><strong>Test buttons:</strong> FWD runs the motor forward and REV runs it in reverse, at full speed
-while held. See <a href="../buttons-leds/">Test buttons and LEDs</a>.</p>
+<ul>
+<li><strong>Speed:</strong> PWM on EN. The library's <code>speed_pc</code> (0–100) is the EN duty cycle.</li>
+<li><strong>Coast:</strong> Only by sleep, which applies to both motors. The library's <code>coast()</code> brakes
+  instead if the other motor is running.</li>
+<li><strong>Test buttons:</strong> See <a href="../buttons-leds/">Test buttons and LEDs</a>.</li>
+<li><strong>gpiozero:</strong> Use <code>PhaseEnableMotor</code>. Its <code>forward()</code> is this board's reverse (see
+  <a href="#direction">Direction</a>).</li>
+</ul>
 <h2 id="pwm-mode-in1in2">PWM mode (IN1/IN2)<a class="headerlink" href="#pwm-mode-in1in2" title="Permanent link">&para;</a></h2>
-<p>JP1 bridged. Each pin drives one side of the motor directly, as on two-input
-drivers such as the L298N and DRV8833. PWM mode lets each motor coast on its own, without
-sleeping the board, but needs PWM on both pins for full control.</p>
+<p>JP1 bridged. Each input drives one motor output, as on L298N and DRV8833 drivers. Each
+motor can coast independently.</p>
 <table>
 <thead>
 <tr>
@@ -1971,25 +1962,21 @@ sleeping the board, but needs PWM on both pins for full control.</p>
 <td>Any</td>
 <td>Open</td>
 <td>Open</td>
-<td>Coast (sleep, near-zero current)</td>
+<td>Coast (sleep)</td>
 <td>Off</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Speed:</strong> Hold one input high and switch the other (slow decay), or hold one input low
-and switch the other (fast decay). See <a href="#speed-control">Speed control</a> below. In
-<code>mode="pwm"</code> the library uses slow decay, so the response matches PH/EN mode.</p>
-<p><strong>Other libraries:</strong> PWM mode suits code written for two-input drivers (gpiozero <code>Motor</code>,
-Arduino <code>analogWrite()</code> on either pin). With gpiozero's <code>Motor</code> class, pass <code>forward=</code>
-J3 pin 3 (IN1) and <code>backward=</code> J3 pin 4 (IN2), so its directions match the table above.</p>
-<p><strong>Test buttons:</strong> Not supported in PWM mode. FWD drives IN1 and IN2 high, which brakes
-the motor, and REV drives IN1 only, which runs it forward. See
-<a href="../buttons-leds/#buttons-in-pwm-mode-jp1-bridged">Buttons in PWM mode</a>.</p>
+<ul>
+<li><strong>Speed:</strong> See <a href="#speed-control">Speed control</a>.</li>
+<li><strong>Other libraries:</strong> Code for two-input drivers works unchanged. With gpiozero's <code>Motor</code>,
+  set <code>forward=</code> to J3 pin 3 (IN1) and <code>backward=</code> to J3 pin 4 (IN2).</li>
+<li><strong>Test buttons:</strong> Not supported. See
+  <a href="../buttons-leds/#buttons-in-pwm-mode-jp1-bridged">Buttons in PWM mode</a>.</li>
+</ul>
 <h2 id="speed-control">Speed control<a class="headerlink" href="#speed-control" title="Permanent link">&para;</a></h2>
-<p>In every mode, speed comes from the <strong>PWM duty cycle</strong>: The fraction of each PWM period
-for which the motor is connected to the supply. A motor driven at 60% duty sees, on
-average, about 60% of VM, so it runs at roughly 60% of its full speed at that load. The
-modes differ in which pin is switched, and in what the motor does during the off-time.</p>
+<p>The PWM duty cycle sets the speed. At 60 % duty the motor receives about 60 % of the supply
+voltage.</p>
 <table>
 <thead>
 <tr>
@@ -2006,69 +1993,51 @@ modes differ in which pin is switched, and in what the motor does during the off
 <td>PH high, EN PWM at duty <em>d</em></td>
 <td>PH low, EN PWM at duty <em>d</em></td>
 <td>Brake</td>
-<td>Firm, close to linear</td>
+<td>Linear</td>
 </tr>
 <tr>
-<td>PWM, slow decay (used by the library)</td>
+<td>PWM, slow decay (library default)</td>
 <td>IN1 high, IN2 PWM at duty 1 − <em>d</em></td>
 <td>IN2 high, IN1 PWM at duty 1 − <em>d</em></td>
 <td>Brake</td>
-<td>The same as PH/EN</td>
+<td>Linear</td>
 </tr>
 <tr>
 <td>PWM, fast decay</td>
 <td>IN1 PWM at duty <em>d</em>, IN2 low</td>
 <td>IN2 PWM at duty <em>d</em>, IN1 low</td>
 <td>Coast</td>
-<td>Softer; speed falls away at low duty</td>
+<td>Less torque; poor control at low duty</td>
 </tr>
 </tbody>
 </table>
-<p><strong>PH/EN mode.</strong> During the off-time both low-side switches are on (brake, also called slow
-decay), so the motor's current keeps circulating and the speed follows the duty cycle
-closely, even at light load. PH/EN mode is the simplest to use and gives the best
-low-speed control.</p>
-<p><strong>PWM mode, slow decay.</strong> One input is held high and the other is switched. The motor is
-driven while the switched input is <em>low</em>, so the duty is inverted: For 30% speed forward,
-hold IN1 high and run IN2 at 70%. The off-time is a brake, so the response matches PH/EN
-mode.</p>
-<p><strong>PWM mode, fast decay.</strong> One input is held low and the other is switched at the speed
-duty. This is how most two-input motor libraries work, including gpiozero's <code>Motor</code> class
-and Arduino code that calls <code>analogWrite()</code> on one pin. During the off-time both outputs
-turn off and the motor coasts, while its current flows back into the supply. Torque is
-lower and the response is less linear at low duty: A lightly loaded motor may slow very
-little until the duty is well below 50%. Slow decay gives finer control.</p>
+<p>Slow decay gives the best low-speed control. Most two-input motor libraries, including
+gpiozero's <code>Motor</code> and Arduino <code>analogWrite()</code>, use fast decay.</p>
 <h3 id="practical-limits">Practical limits<a class="headerlink" href="#practical-limits" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Minimum speed.</strong> Most small motors do not start turning until the duty cycle reaches
-  about 10–30%, because of friction and gearbox losses. Below that they hum without
-  turning. The library's <code>min_speed_pc</code> raises any non-zero speed to this value.</li>
-<li><strong>PWM frequency.</strong> Use 20 kHz where the host supports it: It is above human hearing and
-  gives smooth current. Lower frequencies (1–5 kHz, such as the Raspberry Pi's software
-  PWM) work the same way but make the motor whine.</li>
-<li><strong>Full speed.</strong> 100% duty applies the full supply to the motor. The test buttons drive
-  EN high, so they always run at 100%. The current limit works at any duty, including 100%.</li>
+<li><strong>Minimum speed:</strong> Most small motors need 10–30 % duty to start turning. Set
+  <code>min_speed_pc</code> to this value.</li>
+<li><strong>PWM frequency:</strong> 20 kHz is silent. Lower frequencies (1–5 kHz) produce an audible whine.</li>
+<li><strong>Full speed:</strong> 100 % duty applies the full supply voltage. The current limit applies at
+  any duty.</li>
 </ul>
 <h2 id="direction">Direction<a class="headerlink" href="#direction" title="Permanent link">&para;</a></h2>
-<p>"Forward" and "reverse" follow TI's convention for the DRV8874: Forward is OUT1 positive
-(green LED). In PH/EN mode that is PH high; in PWM mode, IN1 high and IN2 low. Which way
-the shaft turns depends on how the motor is wired: Swap its two leads, or use
-<code>invert=True</code> in the library, to change it.</p>
-<p>To protect gearboxes, slow down or stop briefly before reversing a heavily loaded motor.
-The library brakes for <code>reverse_delay</code> (0.1 s by default) before reversing a running
-motor.</p>
+<p>Forward is OUT1 positive (green LED): PH high in PH/EN mode, or IN1 high and IN2 low in PWM
+mode. To reverse a motor's direction, swap its leads or set <code>invert=True</code> in the library.</p>
+<p>The library brakes for <code>reverse_delay</code> (0.1 s by default) before reversing a running motor.
+Increase it for heavily loaded gearboxes.</p>
 <h2 id="sleep-emergency-stop-and-start-up">Sleep, emergency stop and start-up<a class="headerlink" href="#sleep-emergency-stop-and-start-up" title="Permanent link">&para;</a></h2>
-<p><strong>Sleep / emergency stop:</strong> Pull nSLEEP low to put both drivers to sleep (outputs open,
-motors coast). Wake-up takes about 1 ms. nSLEEP has a 10 kΩ pull-up to VLOGIC on the
-board, so the drivers are awake whenever VLOGIC is present and nSLEEP is not driven low.
-Connecting nSLEEP is optional.</p>
-<p><strong>Start-up behaviour:</strong> EN and PH have 10 kΩ pull-downs, so while the host is booting,
-and after your program exits, both motors are held in brake in PH/EN mode. In PWM mode
-the same pull-downs make the motors coast.</p>
+<ul>
+<li><strong>Sleep / emergency stop:</strong> nSLEEP low puts both drivers to sleep. The motors coast.
+  Wake-up takes about 1 ms. nSLEEP is optional: The drivers are awake while VLOGIC is
+  present.</li>
+<li><strong>Start-up:</strong> While the host boots and after the program exits, the motors brake in PH/EN
+  mode and coast in PWM mode.</li>
+</ul>
 <h2 id="driving-the-pins-directly">Driving the pins directly<a class="headerlink" href="#driving-the-pins-directly" title="Permanent link">&para;</a></h2>
-<p>The <a href="../../api/">library</a> is the recommended way to use the board. The protocol can
-also be driven directly, as below (PH/EN mode). Speed runs from −1.0 (full reverse) to 1.0
-(full forward).</p>
+<p>The <a href="../../api/">library</a> is the recommended way to use the board. The examples below
+drive the pins directly in PH/EN mode. Speed runs from −1.0 (full reverse) to 1.0 (full
+forward).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">ESP32, MicroPython</label><label for="__tabbed_1_2">Raspberry Pi, gpiozero</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2079,7 +2048,7 @@ also be driven directly, as below (PH/EN mode). Speed runs from −1.0 (full rev
 <span class="n">A_EN</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">25</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span> <span class="n">duty_u16</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>   <span class="c1"># J3 pin 3</span>
 <span class="n">A_PH</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>              <span class="c1"># J3 pin 4</span>
 <span class="n">A_SENSE</span> <span class="o">=</span> <span class="n">ADC</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">34</span><span class="p">));</span> <span class="n">A_SENSE</span><span class="o">.</span><span class="n">atten</span><span class="p">(</span><span class="n">ADC</span><span class="o">.</span><span class="n">ATTN_11DB</span><span class="p">)</span>  <span class="c1"># J3 pin 7</span>
-<span class="n">FAULT</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">39</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">)</span>                       <span class="c1"># J3 pin 10 (pulled up on board)</span>
+<span class="n">FAULT</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">39</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">)</span>                       <span class="c1"># J3 pin 10</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">drive</span><span class="p">(</span><span class="n">en</span><span class="p">,</span> <span class="n">ph</span><span class="p">,</span> <span class="n">speed</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""speed -1.0..1.0; positive = forward (PH high, OUT1 positive)."""</span>
@@ -2092,9 +2061,9 @@ also be driven directly, as below (PH/EN mode). Speed runs from −1.0 (full rev
 <span class="n">drive</span><span class="p">(</span><span class="n">A_EN</span><span class="p">,</span> <span class="n">A_PH</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">30</span><span class="p">):</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">amps</span><span class="p">(</span><span class="n">A_SENSE</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Motor A: </span><span class="si">%.2f</span><span class="s2"> A  fault/limit: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">FAULT</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mf">3.7</span><span class="p">:</span>              <span class="c1"># about 80% of the 4.6 A current limit</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"Stall - stopping"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Motor A: </span><span class="si">%.2f</span><span class="s2"> A  fault: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">FAULT</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mf">3.7</span><span class="p">:</span>              <span class="c1"># 80 % of the 4.6 A current limit</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Stall: stopping"</span><span class="p">)</span>
         <span class="k">break</span>
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
 <span class="n">drive</span><span class="p">(</span><span class="n">A_EN</span><span class="p">,</span> <span class="n">A_PH</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>         <span class="c1"># EN low = brake</span>
@@ -2111,17 +2080,16 @@ also be driven directly, as below (PH/EN mode). Speed runs from −1.0 (full rev
 <span class="n">motor_b</span><span class="o">.</span><span class="n">enable_device</span><span class="o">.</span><span class="n">frequency</span> <span class="o">=</span> <span class="mi">1000</span>
 <span class="n">fault</span> <span class="o">=</span> <span class="n">DigitalInputDevice</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span> <span class="n">pull_up</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">active_state</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># J3 pin 10</span>
 
-<span class="c1"># gpiozero's forward() drives PH low, which is this board's reverse,</span>
-<span class="c1"># so backward() runs a motor forward here.</span>
+<span class="c1"># gpiozero's forward() drives PH low, which is reverse on this board.</span>
 <span class="n">motor_a</span><span class="o">.</span><span class="n">backward</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>   <span class="c1"># forward (OUT1 positive, green LED)</span>
 <span class="n">motor_b</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>   <span class="c1"># reverse (OUT2 positive, red LED)</span>
 <span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Fault or current limit:"</span><span class="p">,</span> <span class="n">fault</span><span class="o">.</span><span class="n">is_active</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fault:"</span><span class="p">,</span> <span class="n">fault</span><span class="o">.</span><span class="n">is_active</span><span class="p">)</span>
 <span class="n">motor_a</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>   <span class="c1"># brake</span>
 <span class="n">motor_b</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
 </code></pre></div>
-<p>gpiozero uses software PWM, which is unreliable above about 1 kHz, so the motors may
-whine. For silent 20 kHz drive on a Pi, use the hardware PWM pins (GPIO12, GPIO13).</p>
+<p>gpiozero uses 1 kHz software PWM, which produces an audible whine. For 20 kHz, use
+hardware PWM on GPIO12 and GPIO13.</p>
 </div>
 </div>
 </div>

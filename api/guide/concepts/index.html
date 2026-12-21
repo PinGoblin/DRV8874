@@ -1866,8 +1866,8 @@
 </code></pre></div>
 <p>Several boards can share one <code>sleep_pin</code>, but each needs its own <code>fault_pin</code>. The current
 limit is 4.6 A per motor, peak (<code>board.current_limit</code>).</p>
-<p>Boards work as context managers (<code>with MotorBoard(...) as board:</code>), which brake the motors
-and release the pins on exit.</p>
+<p>A board is a context manager (<code>with MotorBoard(...) as board:</code>). On exit it brakes the motors
+and releases the pins.</p>
 <h2 id="speed-and-direction">Speed and direction<a class="headerlink" href="#speed-and-direction" title="Permanent link">&para;</a></h2>
 <p>Speed is a percentage, 0–100. Direction is chosen by the method:</p>
 <div class="highlight"><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">board</span><span class="o">.</span><span class="n">motor_a</span>
@@ -1892,22 +1892,22 @@ and release the pins on exit.</p>
 <tr>
 <td><code>invert</code></td>
 <td><code>False</code></td>
-<td>Swap forward and reverse (instead of swapping wires)</td>
+<td>Swap forward and reverse</td>
 </tr>
 <tr>
 <td><code>min_speed_pc</code></td>
 <td><code>0</code></td>
-<td>Raise any non-zero speed to at least this (motor deadband)</td>
+<td>Minimum non-zero speed</td>
 </tr>
 <tr>
 <td><code>ramp_time</code></td>
 <td><code>0</code></td>
-<td>Seconds to ramp 0→100 %. Soft start and soft speed changes</td>
+<td>Seconds to ramp 0→100 %</td>
 </tr>
 <tr>
 <td><code>decel_time</code></td>
 <td><code>0.5</code></td>
-<td>Minimum seconds to ramp 100→0 % when the speed is reduced. Limits the energy a heavy load pushes back into the supply. <code>stop()</code> is not slowed. See <a href="../../../guide/power/#heavy-loads-energy-returned-to-the-supply">Heavy loads</a></td>
+<td>Minimum seconds to ramp 100→0 % when the speed is reduced. <code>stop()</code> is not affected. See <a href="../../../guide/power/#heavy-loads-energy-returned-to-the-supply">Heavy loads</a></td>
 </tr>
 <tr>
 <td><code>reverse_delay</code></td>
@@ -1917,7 +1917,7 @@ and release the pins on exit.</p>
 <tr>
 <td><code>motor_voltage</code></td>
 <td><code>None</code></td>
-<td>The motor's rated voltage. Limits PWM duty to <code>motor_voltage / supply_voltage</code>, so 100 % speed never over-volts the motor. Needs <code>supply_voltage=</code> on the board</td>
+<td>The motor's rated voltage. Limits PWM duty to <code>motor_voltage / supply_voltage</code>. Needs <code>supply_voltage=</code> on the board</td>
 </tr>
 </tbody>
 </table>
@@ -1927,7 +1927,7 @@ and release the pins on exit.</p>
 <span class="n">board</span><span class="o">.</span><span class="n">motor_a</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>     <span class="c1"># 50 % duty: 6 V average across the motor</span>
 </code></pre></div>
 <p>See <a href="../../../guide/choosing-a-motor/">Choosing a motor</a> for which motors suit the board.</p>
-<p>The fault-detection options are covered in <a href="../faults/">Faults</a>. The full list is in the
+<p>Fault-detection options: See <a href="../faults/">Faults</a>. Full list: See the
 <a class="autorefs autorefs-internal" title="            Motor" href="../../reference/motor/#pingoblin_motor.motor.Motor"><code>Motor</code></a> reference.</p>
 <h2 id="stop-brake-and-coast">Stop, brake and coast<a class="headerlink" href="#stop-brake-and-coast" title="Permanent link">&para;</a></h2>
 <table>
@@ -1956,27 +1956,25 @@ and release the pins on exit.</p>
 </tr>
 </tbody>
 </table>
-<p>In PH/EN mode the DRV8874 can only coast by sleeping, and nSLEEP is shared by both motors
-on a board (and by every board wired to the same GPIO). <code>coast()</code> therefore sleeps the line
-only if every other motor on it is idle. Otherwise it brakes and returns <code>False</code>. In PWM
-mode (<code>mode="pwm"</code>), each motor coasts independently.</p>
+<p>In PH/EN mode, <code>coast()</code> sleeps the board only if every other motor on the same nSLEEP line
+is idle. Otherwise it brakes and returns <code>False</code>. In PWM mode, each motor coasts
+independently.</p>
 <h2 id="pwm-frequency">PWM frequency<a class="headerlink" href="#pwm-frequency" title="Permanent link">&para;</a></h2>
-<p>On the Raspberry Pi, gpiozero uses software PWM. The default of 1 kHz works on any GPIO
-but makes motors whine. For silent 20 kHz, use the hardware PWM pins (GPIO12, 13, 18 or
-19) for the EN lines:</p>
+<p>The Raspberry Pi default is 1 kHz software PWM on any GPIO, which produces an audible whine.
+For silent 20 kHz operation, use the hardware PWM pins (GPIO12, 13, 18 or 19) for the EN
+lines:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pingoblin_motor</span><span class="w"> </span><span class="kn">import</span> <span class="n">GpiozeroBackend</span><span class="p">,</span> <span class="n">MotorBoard</span>
 
 <span class="n">backend</span> <span class="o">=</span> <span class="n">GpiozeroBackend</span><span class="p">(</span><span class="n">hardware_pwm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pwm_chip</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>   <span class="c1"># pwm_chip=2 on some Pi 5 kernels</span>
 <span class="n">board</span> <span class="o">=</span> <span class="n">MotorBoard</span><span class="p">(</span><span class="n">a_en</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">a_ph</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">b_en</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">b_ph</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">pwm_frequency</span><span class="o">=</span><span class="mi">20000</span><span class="p">)</span>
 </code></pre></div>
-<p>This needs <code>dtoverlay=pwm-2chan</code> in <code>/boot/firmware/config.txt</code> and the
-<code>rpi-hardware-pwm</code> package. The Pi has two hardware PWM channels, so it covers two motors
-(one board).</p>
+<p>This requires <code>dtoverlay=pwm-2chan</code> in <code>/boot/firmware/config.txt</code> and the
+<code>rpi-hardware-pwm</code> package. The Raspberry Pi has two hardware PWM channels: Two motors (one
+board).</p>
 <p>MicroPython boards use hardware PWM on any pin at 20 kHz by default (<code>pwm_freq=</code>).</p>
 <h2 id="thread-safety-raspberry-pi">Thread safety (Raspberry Pi)<a class="headerlink" href="#thread-safety-raspberry-pi" title="Permanent link">&para;</a></h2>
-<p>Motor commands are protected by a lock, so you can call them from several threads. The
-fault monitor, <code>duration</code> timers and ramps run in daemon threads. Fault handlers run on the
-monitor thread, so keep them short.</p>
+<p>Motor commands are thread-safe. The fault monitor, <code>duration</code> timers and ramps run in daemon
+threads. Fault handlers run on the monitor thread: Keep them short.</p>
 
 
 

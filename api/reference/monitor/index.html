@@ -1914,9 +1914,7 @@
 <p>The <a class="autorefs autorefs-internal" title="            FaultMonitor" href="#pingoblin_motor.monitor.FaultMonitor"><code>FaultMonitor</code></a> polls each board's nFAULT
 line and, where fitted, each motor's current sensor. It detects every
 <a class="autorefs autorefs-internal" title="            FaultType" href="../faults/#pingoblin_motor.faults.FaultType"><code>FaultType</code></a>.</p>
-<p>Without a current sensor, a stall is inferred from nFAULT staying low (the driver
-current-limiting) for <code>stall_time</code>. If both motors on a board are running, the board
-can't tell which one stalled, so both are stopped.</p>
+<p>Stall, open-load and overload detection require a current sensor.</p>
 
 
 

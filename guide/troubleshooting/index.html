@@ -1628,7 +1628,7 @@
 <tr>
 <td>Power LED off</td>
 <td>No supply, supply reversed, or fuse blown</td>
-<td>Check the battery is switched on and charged, or that the supply's positive lead goes to J2 pin 1 (VIN+). If a wired supply was reversed, fix the wiring (reverse polarity does not blow the fuse). A blown fuse (F1) means a supply above 30 V or an internal fault. F1 is not user-serviceable: Return the board for repair</td>
+<td>Check that the battery is switched on and charged, and that the supply's positive lead goes to J2 pin 1 (VIN+). A reversed supply does not damage the board. If the fuse (F1) is blown, return the board for repair</td>
 </tr>
 <tr>
 <td>Power LED on, buttons do nothing</td>
@@ -1646,9 +1646,9 @@
 <td>Check the pin mapping and the GND link. Measure EN (pin 3/5) while the code runs</td>
 </tr>
 <tr>
-<td>Buttons do nothing but host code works</td>
+<td>Buttons do not work as labelled, host code works</td>
 <td>JP1 bridged (PWM mode)</td>
-<td>The buttons run motors only in PH/EN mode (JP1 open). In PWM mode FWD brakes and REV runs forward</td>
+<td>The buttons work as labelled only in PH/EN mode (JP1 open). See <a href="../buttons-leds/#buttons-in-pwm-mode-jp1-bridged">Buttons in PWM mode</a></td>
 </tr>
 <tr>
 <td>A fault on one board stops motors on every board, or the library says the <code>fault_pin</code> is already used</td>
@@ -1656,9 +1656,9 @@
 <td>Give each board its own nFAULT GPIO: See <a href="../daisy-chain/">Daisy-chaining boards</a></td>
 </tr>
 <tr>
-<td>Motor runs only one direction</td>
+<td>Motor runs in one direction only</td>
 <td>PH not connected or not changing</td>
-<td>Check pin 4/6 wiring. With PH open, the motor always runs in reverse (PH has a pull-down)</td>
+<td>Check the wiring to pin 4 (or 6). With PH unconnected, the motor runs in reverse</td>
 </tr>
 <tr>
 <td>Motor turns the wrong way</td>
@@ -1667,18 +1667,18 @@
 </tr>
 <tr>
 <td>Motor is weak or slow under heavy load</td>
-<td>Current limit active (load at 4.6 A)</td>
-<td>Reduce the load or speed. A larger motor needs a larger driver</td>
+<td>Current limit (4.6 A) reached</td>
+<td>Reduce the load, or use a motor with a lower stall current</td>
 </tr>
 <tr>
 <td>Fault LED on, or library reports <code>DRIVER_FAULT</code></td>
-<td>Output short, driver overheated, or motor supply below 4.5 V (flat battery)</td>
-<td>Check the motor wiring, let the board cool, or charge the battery. The motor runs again on the next command once the cause has gone</td>
+<td>Output short, driver overheated, or motor supply below 4.5 V</td>
+<td>Check the motor wiring, allow the board to cool, or charge the battery. The motor runs on the next command once the cause is removed</td>
 </tr>
 <tr>
 <td>Motor starts, stops and restarts repeatedly on a battery</td>
-<td>Battery voltage falls below about 4.5 V when the motor starts, so the drivers reset</td>
-<td>Charge or replace the battery, use a higher-voltage battery, or set <code>ramp_time</code> for a soft start</td>
+<td>Battery voltage falls below 4.5 V at start-up</td>
+<td>Charge or replace the battery, use a higher-voltage battery, or set <code>ramp_time</code></td>
 </tr>
 <tr>
 <td>Motor stalls but no <code>STALL</code> is reported</td>
@@ -1693,32 +1693,32 @@
 <tr>
 <td>Motor runs, then stops and restarts every few seconds</td>
 <td>Driver overheating</td>
-<td>Improve airflow and reduce continuous current. Keep each motor under 2.5 A and the total under 5 A</td>
+<td>Improve airflow. Keep each motor under 2.5 A and the total under 5 A continuous</td>
 </tr>
 <tr>
 <td>Motor whines</td>
-<td>PWM frequency in the audible range (the Raspberry Pi library defaults to 1 kHz)</td>
-<td>Use 20 kHz PWM: On a Pi, enable <a href="../../api/guide/concepts/#pwm-frequency">hardware PWM</a></td>
+<td>PWM frequency in the audible range (Raspberry Pi default: 1 kHz)</td>
+<td>Use 20 kHz PWM: On a Raspberry Pi, enable <a href="../../api/guide/concepts/#pwm-frequency">hardware PWM</a></td>
 </tr>
 <tr>
 <td>ISENSE always reads 0</td>
-<td>Motor not driven when sampled, or PWM off-time sampled</td>
-<td>Read while the motor is driven. Average several samples</td>
+<td>Sampled while the motor was not driven</td>
+<td>Read while the motor is running. Average several samples</td>
 </tr>
 <tr>
 <td>Host resets when motors start</td>
-<td>Supply sag or ground bounce through shared wiring</td>
-<td>Power the host separately, run separate GND wires from the supply to the board and to the host, and add bulk capacitance at the supply</td>
+<td>Supply voltage drop or shared ground wiring</td>
+<td>Power the host separately, and run separate GND wires from the supply to the board and to the host</td>
 </tr>
 <tr>
 <td>Library raises <code>MotorFaultError</code></td>
-<td>A fault stopped the motor. The message says what to check</td>
-<td>Fix the cause and run the motor again. See <a href="../../api/guide/faults/">Faults</a></td>
+<td>A fault stopped the motor</td>
+<td>Follow the action in the error message, then run the motor again. See <a href="../../api/guide/faults/">Faults</a></td>
 </tr>
 <tr>
 <td>Library reports <code>STALL</code> on every start</td>
 <td>Start-up surge longer than <code>start_grace</code></td>
-<td>Raise <code>start_grace</code> or <code>stall_time</code>, or add <code>ramp_time</code> for a soft start</td>
+<td>Raise <code>start_grace</code> or <code>stall_time</code>, or set <code>ramp_time</code></td>
 </tr>
 <tr>
 <td>Bench supply output rises, or a plug-pack shuts down, when a motor slows</td>
