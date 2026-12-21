@@ -169,7 +169,7 @@ class FaultMonitor:
             elif now - since >= DRIVER_FAULT_DEBOUNCE:
                 f = Fault(FaultType.DRIVER_FAULT,
                           "driver shut down: motor output shorted, driver overheated, or motor "
-                          "supply below 4.5 V. Check the motor wiring, let the board cool, or "
+                          "supply below 4.5 V. Check the motor wiring, allow the board to cool, or "
                           "charge the battery", board.name, None, None, now)
                 self._record(f, found)
                 board._report_board_fault(f)
